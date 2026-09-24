@@ -1,0 +1,98 @@
+# bennettbrendan.com
+
+Portfolio site for Brendan Bennett, producer and writer. It's plain HTML, CSS and a little vanilla JS, hosted free on GitHub Pages. Nothing needs to be built or installed for the site to work. The HTML files in this repo *are* the site.
+
+## Layout
+
+```
+content/projects.json   all the words, credits, links and image paths
+tools/build.py          regenerates every page from projects.json
+assets/css/site.css     the one stylesheet (colours/fonts are variables at the top)
+assets/js/site.js       mobile menu + click-to-play videos
+assets/js/contact.js    contact form (Formspree ID goes here)
+assets/img/<slug>/      images for each project
+index.html, producing/, writing/, about/, contact/, 404.html   generated pages
+writing-/, landing/, editing/   redirects from the old Squarespace URLs (don't delete)
+CNAME, .nojekyll, robots.txt, sitemap.xml
+```
+
+## Editing content
+
+1. Edit `content/projects.json`. Projects are listed in the order they appear on the site.
+2. Run `python3 tools/build.py`. This rewrites all the HTML pages and `sitemap.xml`. It only needs Python 3, no extra packages.
+3. Preview locally with `python3 -m http.server 8000` and open http://localhost:8000.
+4. Commit and push. GitHub Pages publishes the change within a minute or two.
+
+Don't edit the generated HTML by hand, because the next build will overwrite it. Change the JSON (or the templates in `tools/build.py`) instead.
+
+### Adding a project
+
+Copy an existing entry in `"projects"` and change it. The build checks everything before writing any file. If something's wrong it names the project and field, and leaves the site untouched.
+
+| | Projects (`"projects"`) | Writing (`"writing"`) |
+|---|---|---|
+| **Required** | `slug`, `title`, `year`, `thumb`, `hero` | `slug`, `title`, `year`, `image` |
+| **Optional** | `page_title`, `tag`, `status`, `credits`, `notes`, `logline`, `videos`, `laurels`, `partners`, `links` | `page_title`, `subtitle`, `length`, `credits`, `accolades`, `logline`, `availability`, `links` |
+
+Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/assets/img/...", "alt": "description"}`, and the file must exist. `year` can be a number or text. In a video, `provider` and `id` are required; `label` defaults to "Video" and `poster` defaults to the project's grid image. `start` (seconds) is optional.
+
+- `slug` becomes the URL: `/producing/<slug>/`.
+- `title` is shown on the grid. The optional `page_title` is shown on the project page if it should be different.
+- `tag` is the grid badge (`"In Post"` or `"Coming Soon"`). `status` is the line shown on the project page.
+- `credits` is a list of `["Role", "Names"]` pairs. `notes` holds extra lines (company, location, etc.).
+- `videos`: `{"label": "Trailer", "provider": "youtube" | "vimeo", "id": "...", "start": 49, "poster": "/assets/img/..."}`.
+- `laurels`: set `"treatment": "invert"` for black-on-transparent laurels (they turn white). Use `"panel"` for colour ones (they sit on a light card).
+- `links`: `{"label": "Press", "url": "https://..."}`.
+- `featured` in the `"home"` section lists which projects show up under "Selected work" on the home page.
+
+Then add the images. This needs Pillow (`pip install pillow`):
+
+```
+python3 tools/build.py image ~/Desktop/still.png   assets/img/my-film/hero.jpg  --kind hero
+python3 tools/build.py image ~/Desktop/grid.jpg    assets/img/my-film/thumb.jpg --kind thumb
+python3 tools/build.py image ~/Desktop/laurels.png assets/img/my-film/laurels.png --kind png
+python3 tools/build.py
+```
+
+`hero` makes 2000/1400/800px JPEGs, `thumb` makes 900/480px JPEGs and `png` makes a 1000px PNG that keeps its transparency. The pages pick the right size automatically.
+
+## Contact form (Formspree)
+
+Until a Formspree ID is set, the form opens the visitor's email app with the message already filled in, addressed to brendanbennett31@gmail.com.
+
+To have messages sent straight to your inbox instead:
+
+1. Sign up at https://formspree.io and create a form. Its endpoint looks like `https://formspree.io/f/abcdwxyz`.
+2. In `assets/js/contact.js`, set `var FORMSPREE_ID = "abcdwxyz";`.
+3. Commit and push. In Formspree's settings, add `www.bennettbrendan.com` as an allowed domain.
+
+The form has a hidden honeypot field (`_gotcha`) to catch spam bots.
+
+## GitHub Pages and domain setup (one time)
+
+1. Push this repo to GitHub, e.g. `brendanbennett31/bennettbrendan.com`.
+2. Go to repo **Settings → Pages**. Set **Source** to "Deploy from a branch", then pick the `main` branch and the `/ (root)` folder.
+3. **Custom domain** should read `www.bennettbrendan.com` (the `CNAME` file sets this). Save.
+4. At your domain registrar (after disconnecting the domain from Squarespace), set these DNS records:
+
+   | Type  | Host | Value |
+   |-------|------|-------|
+   | A     | @    | 185.199.108.153 |
+   | A     | @    | 185.199.109.153 |
+   | A     | @    | 185.199.110.153 |
+   | A     | @    | 185.199.111.153 |
+   | AAAA  | @    | 2606:50c0:8000::153 |
+   | AAAA  | @    | 2606:50c0:8001::153 |
+   | AAAA  | @    | 2606:50c0:8002::153 |
+   | AAAA  | @    | 2606:50c0:8003::153 |
+   | CNAME | www  | brendanbennett31.github.io |
+
+   Delete any old Squarespace A, AAAA or CNAME records for `@` and `www`.
+5. Once DNS has propagated (from minutes up to 24 hours), the DNS check in Settings → Pages goes green. Then tick **Enforce HTTPS**.
+6. Optional: verify the domain under your GitHub account's **Settings → Pages** so nobody else can claim it.
+
+The bare `bennettbrendan.com` redirects to `www.bennettbrendan.com` automatically.
+
+## Old URLs
+
+The Squarespace URLs `/writing-/…`, `/landing` and `/editing/…` are small redirect pages that send visitors to the new location. Each one points search engines at the new URL with `rel=canonical`. Their list is in `legacy_redirects` in `projects.json`.

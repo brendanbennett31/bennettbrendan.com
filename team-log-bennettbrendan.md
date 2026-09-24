@@ -1,0 +1,38 @@
+# Team log: bennettbrendan.com
+
+**Project:** Rebuild bennettbrendan.com (Squarespace) as a free GitHub Pages site with the same domain, plus a design refresh.
+
+## Approved plan
+- Plain HTML/CSS/JS, no build step needed to serve. `tools/build.py` regenerates pages from `content/projects.json`.
+- Pages: Home, Producing (14 projects), Writing (3), About, Contact (new, Formspree with mailto fallback), 404.
+- Old URLs are preserved: `/producing/*` is unchanged; `/writing-/*`, `/landing` and `/editing/*` redirect.
+- The Editing section (Squarespace placeholder text) is dropped and redirects to /producing/.
+
+## Status
+- Milestones 1–5 (scrape, layout, home/grid, project pages, about/contact) are built, tested, and pushed to branch `claude/gallant-carson-1d3fi5`.
+- Milestone 6 (go live) is waiting on Brendan: enable Pages, DNS, Formspree ID. Steps are in README.md.
+
+## Test results
+- Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
+- Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.
+
+## Decisions made by Brendan
+- Content: scrape the live site.
+- Repo: new repo `brendanbennett31/bennettbrendan.com`.
+- Revamp: same structure, better design.
+- Features: contact form + trailer embeds.
+- Stack: plain HTML.
+
+## Open content questions for Brendan
+- Nothing But Empty Road: listed as 2022 but marked "Coming Soon". Which is right?
+- a reason to: listed as 2026, but its laurels are dated 2023.
+- AWS keynote: SIGGRAPH 2021, but listed as (2022).
+- Cutioner.exe: sits under Producing, but Brendan is Writer/Director on it.
+- TLOU card: uses an HBO promo still (rights risk).
+- Swap in local originals from Documents/BBP-Website where the scraped image is low-res. Milk Teeth and Cutioner stills are small files.
+
+## Next
+1. Enable GitHub Pages and set the custom domain.
+2. DNS cutover.
+3. Formspree ID.
+4. Only then cancel the Squarespace plan, and keep the domain registration.

@@ -1,0 +1,377 @@
+{
+  "site": {
+    "name": "Brendan Bennett",
+    "roles": "Producer · Writer",
+    "url": "https://www.bennettbrendan.com",
+    "email": "brendanbennett31@gmail.com",
+    "description": "Brendan Bennett is a producer and writer. Dog Years and Nadhi, two independent features he produced, are currently in post-production.",
+    "intro": "Building worlds and telling poignant, dramatic stories with a dash of dark humor.",
+    "og_image": "/assets/img/dog-years/hero-1400.jpg",
+    "socials": [
+      {"name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/brendanbennett31/"},
+      {"name": "Vimeo", "icon": "vimeo", "url": "https://vimeo.com/user62241202"},
+      {"name": "IMDb", "icon": "imdb", "url": "https://www.imdb.com/name/nm7088685/"},
+      {"name": "Email", "icon": "mail", "url": "mailto:brendanbennett31@gmail.com"}
+    ]
+  },
+
+  "home": {
+    "hero": {"src": "/assets/img/dog-years/hero.jpg", "alt": "Still from Dog Years: two figures in silhouette on a grassy ridge beneath a sunset sky"},
+    "now_heading": "Two independent features, both currently in post-production.",
+    "now": [
+      {"slug": "dog-years", "blurb": "Starring Leah Lewis and Xolo Maridueña, in collaboration with Full Spectrum Features and Buffalo 8."},
+      {"slug": "nadhi", "blurb": "Shot on location in Hyderabad, India, starring Nandita Das and Nassar."}
+    ],
+    "featured": ["kodama", "milkteeth", "ripple-effect", "open-casket", "aws", "houserules"]
+  },
+
+  "producing_banner": {"src": "/assets/img/site/producing-banner.jpg", "alt": "A snowy mountain range at dusk", "position": "50% 80%"},
+  "writing_banner": {"src": "/assets/img/site/writing-banner.jpg", "alt": "A small group of people standing on a snowy ridge at sunset"},
+
+  "projects": [
+    {
+      "slug": "dog-years",
+      "title": "Dog Years",
+      "year": "2026",
+      "tag": "In Post",
+      "status": "In Post Production.",
+      "thumb": {"src": "/assets/img/dog-years/thumb.jpg", "alt": "Still from Dog Years: a man and a woman holding hands as they walk along a stone wall under bare trees"},
+      "hero": {"src": "/assets/img/dog-years/hero.jpg", "alt": "Still from Dog Years: two figures in silhouette on a grassy ridge beneath a sunset sky"},
+      "credits": [
+        ["Writer / Director", "Mary Bronaugh"],
+        ["Producer", "Brendan Bennett, Aaron Boyd"],
+        ["In Association With", "Buffalo 8, Full Spectrum Features"]
+      ],
+      "notes": [],
+      "logline": "Two former best friends, Olivia and Liam, return to their hometown seven years after realizing they were in love with each other. Reunited for one night, they question their views on adulthood, marriage, and whether they would upend their lives to be together now."
+    },
+    {
+      "slug": "nadhi",
+      "title": "Nadhi",
+      "year": "2026",
+      "tag": "In Post",
+      "status": "In Post Production.",
+      "thumb": {"src": "/assets/img/nadhi/thumb.jpg", "alt": "Still from Nadhi: a man holding a burning torch in a dark forest"},
+      "hero": {"src": "/assets/img/nadhi/hero.jpg", "alt": "Still from Nadhi: a woman and two children gathering water on a rocky riverbank"},
+      "credits": [
+        ["Writer / Director", "Aditya Vempaty"],
+        ["Producer", "Brendan Bennett, Krishna Mamidibathula"]
+      ],
+      "notes": ["Avalokitesvara Films", "Shot on location in Hyderabad, India"],
+      "logline": "1970s, Andhra Pradesh. Deep in the forest, the last of an ancient tribe tenuously holds onto its way of life amid disturbing omens and a brutal drought. As the pressure of development slowly encroaches into their village and his people become tempted by the promise of life in the outside world, Shankar, the newly entrusted leader of the tribe, fights for their survival and their sacred land."
+    },
+    {
+      "slug": "kodama",
+      "title": "Kodama",
+      "year": "2023",
+      "thumb": {"src": "/assets/img/kodama/thumb.jpg", "alt": "Still from Kodama: an armored SWAT samurai holding a rifle, with the SXSW 2023 Official Selection laurel"},
+      "hero": {"src": "/assets/img/kodama/hero.jpg", "alt": "Still from Kodama: a gnarled spirit tree glowing in a dark forest"},
+      "credits": [
+        ["Writer / Director", "Brian M. Tang"],
+        ["Producer", "Brendan Bennett, Penny Lin, Norris Palmer"]
+      ],
+      "notes": ["FivetoSixty Productions", "Purchased by AGBO"],
+      "logline": "Arthur, a member of an elite SWAT Samurai team, embarks on a rescue mission into the spirit world in order to recover his father from vengeful Japanese Yokai Spirits.",
+      "videos": [
+        {"label": "Trailer", "provider": "youtube", "id": "HWIlsgzHNv8", "poster": "/assets/img/kodama/thumb.jpg"}
+      ],
+      "laurels": [
+        {"src": "/assets/img/kodama/laurel-sxsw.png", "alt": "SXSW Film & TV Festival 2023 Official Selection", "treatment": "invert"},
+        {"src": "/assets/img/kodama/agbo-logo.png", "alt": "AGBO", "treatment": "invert", "small": true}
+      ],
+      "links": [
+        {"label": "Watch Kodama Here", "url": "https://www.youtube.com/watch?v=Jvqvo5OwCH0"},
+        {"label": "Press", "url": "https://deadline.com/2023/01/2023-sxsw-film-lineup-dungeons-and-dragons-opening-movie-1235218171/"},
+        {"label": "Instagram", "url": "https://www.instagram.com/kodamafilm/"}
+      ]
+    },
+    {
+      "slug": "milkteeth",
+      "title": "Milk Teeth",
+      "year": "2020",
+      "thumb": {"src": "/assets/img/milkteeth/thumb.jpg", "alt": "Still from Milk Teeth: close-up of a wide-eyed boy in the dark"},
+      "hero": {"src": "/assets/img/milkteeth/hero.jpg", "alt": "Still from Milk Teeth: a shadowy creature peering out of an ornate mirror frame"},
+      "credits": [
+        ["Director", "Felipe Vargas"],
+        ["Writer", "Nick Lopez"],
+        ["Producer", "Brendan Bennett, Jamie McNeill"]
+      ],
+      "notes": ["USC School of Cinematic Arts"],
+      "logline": "In this horror-fantasy fairy tale, an orphanage spirals into mayhem when a boy discovers a shadowy creature who comes to collect more than just the children's teeth…",
+      "videos": [
+        {"label": "Trailer", "provider": "vimeo", "id": "386860982", "poster": "/assets/img/milkteeth/thumb.jpg"}
+      ],
+      "laurels": [
+        {"src": "/assets/img/milkteeth/laurels.png", "alt": "Milk Teeth festival laurels: Sitges 2020, NFFTY 2020 nominee, Fantasia 2020, CAA Moebius, L'Etrange Festival 2020, Aesthetica Short Film Festival 2020, Newport Beach Film Fest 2020, FilmQuest 2020, Catalina Film Festival 2020, Fine Cut Festival of Films, First Look, Horrible Imaginings 2020 nominee, Copenhagen Short Film Festival 2020, Fantastic Fest Celebration 2020", "treatment": "panel"}
+      ],
+      "links": [
+        {"label": "Watch Milk Teeth Here", "url": "https://www.youtube.com/watch?v=wtecRgmowFk"},
+        {"label": "Press", "url": "https://deadline.com/2020/09/imagen-awards-winners-list-dora-and-the-lost-city-of-gold-los-espookys-among-honorees-1234585103/"},
+        {"label": "Instagram", "url": "https://www.instagram.com/milkteethmovie/"}
+      ]
+    },
+    {
+      "slug": "ripple-effect",
+      "title": "Ripple Effect",
+      "year": "2022",
+      "thumb": {"src": "/assets/img/ripple-effect/thumb.jpg", "alt": "Behind the scenes of Ripple Effect: a vintage truck on a virtual production LED stage"},
+      "hero": {"src": "/assets/img/ripple-effect/hero.jpg", "alt": "Behind the scenes of Ripple Effect: crew at monitors in front of an LED volume"},
+      "credits": [
+        ["Writer / Director", "Hannah Bang, Margo Sawaya"],
+        ["Producer", "Brendan Bennett, Jamie McNeill, Damon Laguna"]
+      ],
+      "notes": ["ETC@USC"],
+      "logline": "In a not so distant future- a coalition of the old earth’s nations have sought and claimed the discovery of a new planet “Gaia” as the human race’s last hope for survival. However, when the human settlements rolled in, what awaited them was neither discovery nor pioneering but colonization and war against the planet’s original inhabitants. With an increasingly militaristic government that demands the settlers’ sacrifice for the good of all, one family is torn apart when the eldest daughter, Ara, questions who the real bad guys are. At a time where mass think seems to be the safest option, Ripple Effect asks us if we’re brave enough to go against the grain, and at what cost?",
+      "videos": [
+        {"label": "Behind The Scenes", "provider": "youtube", "id": "joVrjBdB-88", "poster": "/assets/img/ripple-effect/thumb.jpg"}
+      ],
+      "partners": {
+        "label": "Made in Partnership with:",
+        "src": "/assets/img/ripple-effect/partners.png",
+        "alt": "Partner logos: Amazon Studios, Universal, Warner Bros., Microsoft, Seagate, Equinix"
+      },
+      "links": [
+        {"label": "Press", "url": "https://www.hollywoodreporter.com/movies/movie-news/studio-backed-research-team-works-on-test-film-to-try-covid-19-safety-protocols-4054955/"},
+        {"label": "White Paper", "url": "https://www.etcenter.org/wp-content/uploads/2021/03/Ripple-Effect-White-Paper-ETCUSC-March-2021.pdf"}
+      ]
+    },
+    {
+      "slug": "open-casket",
+      "title": "Open Casket",
+      "year": "2025",
+      "tag": "Coming Soon",
+      "status": "Coming Soon.",
+      "thumb": {"src": "/assets/img/open-casket/thumb.jpg", "alt": "Still from Open Casket: a family gathered around a dinner table"},
+      "hero": {"src": "/assets/img/open-casket/hero.jpg", "alt": "Still from Open Casket: a young girl sitting at a dinner table"},
+      "credits": [
+        ["Writer / Director", "Claire Gostin"],
+        ["Producer", "Brendan Bennett"]
+      ],
+      "notes": ["Brendan Bennett Productions"],
+      "logline": "After the sudden death of her grandfather, 13-year-old Alex gathers with her extended family to mourn. Despite the grief around her, all Alex can think about is whether or not she can stomach looking in the open casket.",
+      "laurels": [
+        {"src": "/assets/img/open-casket/laurel-la-shorts.png", "alt": "LA Shorts International Film Festival 2025 Official Selection", "treatment": "invert"}
+      ]
+    },
+    {
+      "slug": "aws",
+      "title": "AWS: Virtual Production",
+      "page_title": "AWS at SIGGRAPH 2021 Keynote: Virtual Production ft. Epic Games and Amazon Studios",
+      "year": "2022",
+      "thumb": {"src": "/assets/img/aws/thumb.jpg", "alt": "Still from the AWS SIGGRAPH 2021 keynote: three people talking in a park"},
+      "hero": {"src": "/assets/img/aws/hero.jpg", "alt": "Behind the scenes of the AWS SIGGRAPH 2021 keynote on a virtual production stage"},
+      "credits": [
+        ["Producer", "Brendan Bennett"],
+        ["Client", "Amazon Web Services"]
+      ],
+      "notes": [],
+      "logline": "Keynote speaker Eric Iverson is joined by David Morin of Epic Games and Ken Nakada of Amazon Studios to discuss modern virtual production (and whether it will be \"a thing\").",
+      "videos": [
+        {"label": "Video", "provider": "youtube", "id": "GstDRmu9LAg", "poster": "/assets/img/aws/thumb.jpg"}
+      ],
+      "partners": {
+        "label": "In Partnership With:",
+        "src": "/assets/img/aws/partners.png",
+        "alt": "Partner logos: AWS, Amazon Studios, Epic Games, Company 3, Netflix, Weta Digital"
+      }
+    },
+    {
+      "slug": "houserules",
+      "title": "House Rules",
+      "year": "2023",
+      "thumb": {"src": "/assets/img/houserules/thumb.jpg", "alt": "Still from House Rules: bare feet and sneakers beside a bed"},
+      "hero": {"src": "/assets/img/houserules/hero.jpg", "alt": "Still from House Rules: a teenage girl in her bedroom looking up"},
+      "credits": [
+        ["Director", "Aimee Pham & Kai Sampadian"],
+        ["Writer", "Aimee Pham"],
+        ["Producer", "Brendan Bennett, Sari Arambulo"]
+      ],
+      "notes": [],
+      "logline": "An Asian American teenage girl, dying to lose her virginity, breaks some rules (among other things) in order to get what she wants.",
+      "videos": [
+        {"label": "Video", "provider": "youtube", "id": "DLtWPc01uhI", "start": 1, "poster": "/assets/img/houserules/thumb.jpg"}
+      ],
+      "laurels": [
+        {"src": "/assets/img/houserules/laurels.png", "alt": "House Rules festival laurels: 46th Asian American International Film Festival New York 2023, San Diego Asian Film Festival 2023, Seattle Asian American Film Festival, Viet Film Fest 2023", "treatment": "invert"}
+      ]
+    },
+    {
+      "slug": "a-reason-to",
+      "title": "a reason to",
+      "year": "2026",
+      "thumb": {"src": "/assets/img/a-reason-to/thumb.jpg", "alt": "Still from a reason to: two young women running through a blur of trees"},
+      "hero": {"src": "/assets/img/a-reason-to/hero.jpg", "alt": "Still from a reason to: a young woman driving a car at dusk"},
+      "credits": [
+        ["Writer / Director", "Sari Arambulo"],
+        ["Co-Director", "Cole Bacani"],
+        ["Producer", "Brendan Bennett, Porschia Adler"]
+      ],
+      "notes": [],
+      "logline": "When Anna reunites with her old friend Harley, she is confronted with a hazy intimate memory, realizing they may have nothing in common anymore.",
+      "videos": [
+        {"label": "Video", "provider": "vimeo", "id": "737071891", "poster": "/assets/img/a-reason-to/thumb.jpg"}
+      ],
+      "laurels": [
+        {"src": "/assets/img/a-reason-to/laurels.png", "alt": "a reason to festival laurels: LA Shorts International Film Festival 2023, NFFTY Audience Award 2023, Catalina Film Festival 2023, Pasadena International Film Festival 2023, IFS Film Festival Los Angeles 2023, Film Shortage 2023", "treatment": "panel"}
+      ]
+    },
+    {
+      "slug": "away",
+      "title": "Away",
+      "year": "2021",
+      "thumb": {"src": "/assets/img/away/thumb.jpg", "alt": "Still from Away: a lone traveler standing in a burnt forest beside an abandoned car"},
+      "hero": {"src": "/assets/img/away/hero.jpg", "alt": "Still from Away: a figure lying on the forest floor under a red sky"},
+      "credits": [
+        ["Director", "Scott Kelly"],
+        ["Line Producer", "Brendan Bennett"]
+      ],
+      "notes": ["ICVR, goCreative"],
+      "logline": "AWAY takes place in a distant post-apocalyptic future where the main character \"The Traveler\" is a young woman who's trying to survive by scavenging food and supplies as she wanders between a burnt forest and the almost \"ghost city\" she lives in.",
+      "videos": [
+        {"label": "Full Short", "provider": "youtube", "id": "7KjTsjaxXAs", "start": 49, "poster": "/assets/img/away/thumb.jpg"},
+        {"label": "Behind the Scenes", "provider": "youtube", "id": "-Du6WMoTW54", "poster": "/assets/img/away/hero.jpg"}
+      ],
+      "laurels": [
+        {"src": "/assets/img/away/laurels.png", "alt": "42nd Annual Telly Awards: two Gold, one Silver and two Bronze winner", "treatment": "panel"}
+      ]
+    },
+    {
+      "slug": "training-day-mnc",
+      "title": "Training Day MNC",
+      "page_title": "Training Day",
+      "year": "2024",
+      "thumb": {"src": "/assets/img/training-day-mnc/thumb.jpg", "alt": "Still from Training Day: an employee in a coach cap standing in a store aisle"},
+      "hero": {"src": "/assets/img/training-day-mnc/hero.jpg", "alt": "Still from Training Day: an employee in a dimly lit convenience store"},
+      "credits": [
+        ["Writer / Director", "Emily Kim"],
+        ["Producer", "Brendan Bennett, Graham Byers, Emily Kim"]
+      ],
+      "notes": ["15 Perf Films"],
+      "logline": "MNC’S Team Players train for another day of outstanding customer service!",
+      "videos": [
+        {"label": "Video", "provider": "youtube", "id": "oMrJ9S0hrHM", "poster": "/assets/img/training-day-mnc/thumb.jpg"}
+      ]
+    },
+    {
+      "slug": "nothing-but-empty-road",
+      "title": "Nothing But Empty Road",
+      "year": "2022",
+      "tag": "Coming Soon",
+      "status": "Coming Soon.",
+      "thumb": {"src": "/assets/img/nothing-but-empty-road/thumb.jpg", "alt": "Still from Nothing But Empty Road: a man with a mustache looking up, lit by warm light"},
+      "hero": {"src": "/assets/img/nothing-but-empty-road/hero.jpg", "alt": "Still from Nothing But Empty Road: a man sitting in a convertible on a city street at night"},
+      "credits": [
+        ["Writer / Director", "Cole Bacani"],
+        ["Producer", "Brendan Bennett"]
+      ],
+      "notes": [],
+      "logline": "On the eve of her film premiere, a young woman is confronted by her absent father, and with him, the unresolved wounds she thought she’d left behind."
+    },
+    {
+      "slug": "cutionerexe",
+      "title": "CUTIONER.EXE",
+      "page_title": "Cutioner.exe",
+      "year": "2019",
+      "thumb": {"src": "/assets/img/cutionerexe/thumb.jpg", "alt": "Still from Cutioner.exe: close-up of a young man's face"},
+      "hero": {"src": "/assets/img/cutionerexe/hero.jpg", "alt": "Still from Cutioner.exe: a man standing at a desk with a computer in a stark white room"},
+      "credits": [
+        ["Writer / Director", "Brendan Bennett"],
+        ["Producer", "Jamie McNeill, Brandon Marsh"]
+      ],
+      "notes": [],
+      "logline": "When searching for a human connection in an AI-dominated world, a lonely tech worker will go to any cost to find companionship.",
+      "videos": [
+        {"label": "Trailer", "provider": "vimeo", "id": "492289404", "poster": "/assets/img/cutionerexe/thumb.jpg"}
+      ],
+      "laurels": [
+        {"src": "/assets/img/cutionerexe/laurel-siff.png", "alt": "Official Selection, Seattle International Film Festival 2019", "treatment": "invert"}
+      ]
+    },
+    {
+      "slug": "after-life",
+      "title": "After Life",
+      "year": "2019",
+      "thumb": {"src": "/assets/img/after-life/thumb.jpg", "alt": "Still from After Life: a young woman with long red hair outdoors on a sunny day"},
+      "hero": {"src": "/assets/img/after-life/hero.jpg", "alt": "Still from After Life: a painter at an easel in a sunlit studio"},
+      "credits": [
+        ["Writer / Director", "Aditya Vempaty"],
+        ["Producer", "Brendan Bennett, Jamie McNeill"]
+      ],
+      "notes": [],
+      "logline": "As time passes in a quiet suburbia, struggling painter, his frustrated wife, and their neglected daughter are forced to confront the mortality of their existence as each of them suffers great pain in attempt to find connection, meaning, and reconciliation with each other."
+    }
+  ],
+
+  "writing": [
+    {
+      "slug": "wbjz",
+      "title": "We Bought a (Jurassic) Zoo",
+      "year": "2023",
+      "length": "37pgs",
+      "image": {"src": "/assets/img/writing/wbjz.jpg", "alt": "A hand holding a paper coffee cup printed with a dinosaur and the words Cretaceous, Seattle, WA"},
+      "credits": [["Writer", "Brendan Bennett"]],
+      "accolades": [
+        "Second Rounder, Austin Film Festival 2023",
+        "Quarterfinalist, Outstanding Screenplays TV Pilot Competition 2023"
+      ],
+      "logline": "A mockumentary following the workers of a local, herbivore-only dinosaur zoo as they struggle to maintain the interest of the public and prevent the family-owned park from falling into bankruptcy.",
+      "availability": "Available Upon Request"
+    },
+    {
+      "slug": "betweentwohalves",
+      "title": "Between Two Halves",
+      "year": "2023",
+      "length": "60pgs",
+      "image": {"src": "/assets/img/writing/betweentwohalves.jpg", "alt": "Rows of faded green stadium seats in perspective"},
+      "credits": [["Writer", "Brendan Bennett"]],
+      "logline": "When Edvard, an eager, up-and-coming football referee, misses a crucial call during his first Premier League match, his life, reputation, and family are in sudden peril. Faced with dangerously enraged fans and gamblers who will stop at nothing to recover their losses, Edvard must decide how far he’s willing to bend the rules to keep his family safe and more importantly, continue refereeing.",
+      "availability": "Available Upon Request."
+    },
+    {
+      "slug": "tlou",
+      "title": "Blog Post - TLOU",
+      "page_title": "AN EXERCISE IN DEEP-LEVEL LEARNING AS APPLIED TO SCREENWRITING",
+      "subtitle": "Or: The Last Of Us - Season One Predictions",
+      "year": "2023",
+      "image": {"src": "/assets/img/writing/tlou.jpg", "alt": "Joel and Ellie from The Last of Us standing in a ruined city"},
+      "credits": [["Writer", "Brendan Bennett"]],
+      "links": [
+        {"label": "Link to Read", "url": "https://brendanbennett.substack.com/p/an-exercise-in-test-taking-as-applied"}
+      ]
+    }
+  ],
+
+  "about": {
+    "headshot": {"src": "/assets/img/site/headshot.jpg", "alt": "Black and white portrait of Brendan Bennett wearing glasses and a cap"},
+    "banner": {"src": "/assets/img/site/about-banner.jpg", "alt": "A yellow tent pitched on a snowy mountainside at dusk", "position": "50% 100%"},
+    "bio_html": [
+      "Brendan Bennett is a producer and writer originally from Bainbridge Island, Washington. He recently wrapped two independent features he produced: <a href=\"/producing/dog-years/\"><em>Dog Years</em></a>, starring Leah Lewis (The Half of It, Matlock) and Xolo Maridueña (Blue Beetle, Cobra Kai), in collaboration with Full Spectrum Features and Buffalo 8, and <a href=\"/producing/nadhi/\"><em>Nadhi</em></a>, shot on location in Hyderabad, India, starring Nandita Das (Firaaq, Fire) and Nassar (Baahubali, Fair Game). Both films are currently in post-production.",
+      "His previous work includes the short film <a href=\"/producing/kodama/\"><em>Kodama</em></a>, which premiered at SXSW in 2023, where it was nominated for the Grand Jury Award. As well as other projects which have screened at major festivals across the U.S. and Europe, garnered over 12 million views online, and earned recognition from the Directors Guild of America, the American Society of Cinematographers, and the Telly Awards.",
+      "Brendan has also produced a range of short films, keynote presentations, and tech demos with industry partners including Amazon Studios, Universal Pictures, Warner Bros., Microsoft, and Technicolor. He is a graduate of the USC School of Cinematic Arts in 2020 and is working as a producer and writer: building worlds and telling poignant, dramatic stories with a dash of dark humor."
+    ]
+  },
+
+  "press": [
+    {"outlet": "Deadline", "project": "Dog Years", "url": "https://deadline.com/2025/05/xolo-mariduena-leah-lewis-to-star-dog-years-movie-1236388509/"},
+    {"outlet": "Variety", "project": "Kodama", "url": "https://variety.com/2023/film/news/sxsw-program-dungeons-and-dragons-honor-among-thieves-1235486107/"},
+    {"outlet": "Deadline", "project": "Milk Teeth", "url": "https://deadline.com/2020/09/imagen-awards-winners-list-dora-and-the-lost-city-of-gold-los-espookys-among-honorees-1234585103/"},
+    {"outlet": "Hollywood Reporter", "project": "Ripple Effect", "url": "https://www.hollywoodreporter.com/movies/movie-news/studio-backed-research-team-works-on-test-film-to-try-covid-19-safety-protocols-4054955/",
+     "extra": {"label": "White Paper", "url": "https://www.etcenter.org/wp-content/uploads/2021/03/Ripple-Effect-White-Paper-ETCUSC-March-2021.pdf"}},
+    {"outlet": "No Film School", "project": "AWS Siggraph", "url": "https://nofilmschool.com/aws-siggraph-2021-future-content-production"}
+  ],
+
+  "legacy_redirects": {
+    "landing": "/",
+    "writing-": "/writing/",
+    "writing-/wbjz": "/writing/wbjz/",
+    "writing-/betweentwohalves": "/writing/betweentwohalves/",
+    "writing-/tlou": "/writing/tlou/",
+    "editing": "/producing/",
+    "editing/project-six-sz8wl-9mt4b": "/producing/",
+    "editing/project-five-jkmzy-6dxrc": "/producing/",
+    "editing/project-four-yjynj-98lcw": "/producing/",
+    "editing/cutionerexe": "/producing/",
+    "editing/afterlife": "/producing/",
+    "editing/davis": "/producing/"
+  }
+}
