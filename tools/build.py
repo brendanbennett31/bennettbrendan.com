@@ -34,9 +34,9 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content", "projects.json")
 
-FONTS = ("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1"
-         "&family=Work+Sans:wght@400;500;600&display=swap")
-ASSET_VERSION = "4"  # bump to bust browser caches after editing CSS/JS
+FONTS = ("https://fonts.googleapis.com/css2?family=Alice"
+         "&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap")
+ASSET_VERSION = "5"  # bump to bust browser caches after editing CSS/JS
 
 e = html.escape
 
@@ -159,11 +159,11 @@ ICONS = {
     "imdb": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="5" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M5 9h1.6v6H5zM7.6 9h1.9l.5 3 .5-3h1.9v6h-1.4v-3.6l-.6 3.6h-.8l-.6-3.6V15H7.6zM13.3 9h2c1.1 0 1.6.5 1.6 1.5v3c0 1-.5 1.5-1.6 1.5h-2zm1.5 1.1v3.8c.4 0 .6-.1.6-.5v-2.8c0-.4-.2-.5-.6-.5zM17.6 9H19v1.9c.2-.3.5-.4.9-.4.6 0 1 .4 1 1.1v2.3c0 .8-.4 1.2-1 1.2-.4 0-.7-.2-.9-.5l-.1.4h-1.3zm1.9 2.5c-.3 0-.5.1-.5.4v1.7c0 .3.2.4.5.4s.4-.1.4-.4v-1.7c0-.3-.1-.4-.4-.4z"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
     "play": '<svg viewBox="0 0 68 68" aria-hidden="true" focusable="false"><circle cx="34" cy="34" r="33" fill="rgba(11,11,12,.72)" stroke="currentColor" stroke-width="2"/><path d="M27 21.5v25l20-12.5z" fill="currentColor"/></svg>',
-    "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="i-arrow"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "external": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="i-ext"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "prev": '<svg viewBox="0 0 14 32" aria-hidden="true" focusable="false" class="i-chev"><path d="M12 2L2 16l10 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "next": '<svg viewBox="0 0 14 32" aria-hidden="true" focusable="false" class="i-chev"><path d="M2 2l10 14L2 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 }
 
-NAV = [("Producing", "/producing/"), ("Writing", "/writing/"),
+NAV = [("Home", "/"), ("Producing", "/producing/"), ("Writing", "/writing/"),
        ("About", "/about/"), ("Contact", "/contact/")]
 
 
@@ -179,46 +179,48 @@ def socials(site, cls="socials"):
     return '<ul class="%s">%s</ul>' % (cls, "".join(items))
 
 
-def header(active):
+def nav_links(active, cls):
     links = []
     for label, href in NAV:
         cur = ' aria-current="page"' if active == href else ""
         links.append('<li><a href="%s"%s>%s</a></li>' % (href, cur, label))
+    return '<ul class="%s">%s</ul>' % (cls, "".join(links))
+
+
+def header(site, active):
+    # DOM order: logo, menu button, nav, socials. On wide screens CSS places the
+    # nav on the left, the logo in the middle and the social icons on the right.
     return (
-        '<a class="skip-link" href="#main">Skip to content</a>\n'
         '<header class="site-header">\n'
-        '  <div class="wrap header-inner">\n'
-        '    <a class="brand" href="/"><img src="/assets/img/site/logo-96.png" width="96" height="96" alt="">'
-        '<span>Brendan Bennett</span></a>\n'
+        '  <div class="header-inner">\n'
+        '    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>'
+        '<span class="sr-only">Brendan Bennett, home</span></a>\n'
         '    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">'
         '<span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>\n'
         '    <nav class="site-nav" id="site-nav" aria-label="Main">\n'
-        '      <ul>%s</ul>\n'
+        '      %s\n'
+        '      %s\n'
         '    </nav>\n'
-        '  </div>\n'
-        '</header>\n' % "".join(links))
-
-
-def footer(site):
-    return (
-        '<footer class="site-footer">\n'
-        '  <div class="wrap footer-inner">\n'
-        '    <div class="footer-brand">\n'
-        '      <p class="footer-name">Brendan Bennett</p>\n'
-        '      <p class="footer-role">%s</p>\n'
-        '      <p><a class="footer-email" href="mailto:%s">%s</a></p>\n'
-        '    </div>\n'
         '    %s\n'
         '  </div>\n'
-        '  <div class="wrap footer-base"><p>&copy; %d Brendan Bennett</p>'
-        '<p><a href="/contact/">Contact</a></p></div>\n'
+        '</header>\n' % (nav_links(active, "nav-links"), socials(site, "socials nav-socials"),
+                         socials(site, "socials header-socials")))
+
+
+def footer(site, active):
+    return (
+        '<footer class="site-footer">\n'
+        '  <p class="footer-name"><span>Brendan Bennett</span></p>\n'
+        '  <nav aria-label="Footer">%s</nav>\n'
+        '  %s\n'
+        '  <p class="footer-copy">&copy; %d Brendan Bennett</p>\n'
         '</footer>\n'
-        % (e(site["roles"]), e(site["email"]), e(site["email"]),
-           socials(site), date.today().year))
+        % (nav_links(active, "footer-nav"), socials(site, "socials footer-socials"),
+           date.today().year))
 
 
 def page(site, path, title, description, body, active="", og_image=None,
-         body_class="", scripts=(), noindex=False, canonical=True):
+         body_class="", scripts=(), noindex=False, canonical=True, show_header=True):
     url = site["url"] + path
     og = site["url"] + (og_image or site["og_image"])
     full_title = title if title.startswith("Brendan Bennett") else "%s | Brendan Bennett" % title
@@ -236,7 +238,7 @@ def page(site, path, title, description, body, active="", og_image=None,
     if canonical:
         head.append('<link rel="canonical" href="%s">' % e(url))
     head += [
-        '<meta name="theme-color" content="#0b0b0c">',
+        '<meta name="theme-color" content="#f4f3e8">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Brendan Bennett">',
         '<meta property="og:title" content="%s">' % e(full_title),
@@ -261,8 +263,11 @@ def page(site, path, title, description, body, active="", og_image=None,
         head.append('<script src="%s?v=%s" defer></script>' % (s, ASSET_VERSION))
     head.append('</head>')
     cls = ' class="%s"' % body_class if body_class else ""
-    return ("\n".join(head) + "\n<body%s>\n" % cls + header(active)
-            + '<main id="main">\n' + body + '\n</main>\n' + footer(site)
+    chrome = '<a class="skip-link" href="#main">Skip to content</a>\n'
+    if show_header:
+        chrome += header(site, active)
+    return ("\n".join(head) + "\n<body%s>\n" % cls + chrome
+            + '<main id="main">\n' + body + '\n</main>\n' + footer(site, active)
             + "</body>\n</html>\n")
 
 
@@ -285,31 +290,32 @@ def flush():
 # --------------------------------------------------------------------------
 # Components
 # --------------------------------------------------------------------------
-CARD_SIZES = "(min-width: 1200px) 380px, (min-width: 700px) 45vw, 92vw"
+TILE_SIZES = "(min-width: 1180px) 560px, (min-width: 700px) 48vw, 92vw"
 
 
-def tag(text):
-    if not text:
-        return ""
-    cls = "tag tag--post" if "post" in text.lower() else "tag"
-    return '<span class="%s">%s</span>' % (cls, e(text))
-
-
-def card(href, image, title, year, tag_text="", heading="h3", sizes=CARD_SIZES):
+def tile(href, image, title, tag_text="", heading="h2"):
+    """Image-only grid tile. The title shows as an overlay on hover/focus
+    (and as a caption on touch screens); it is always the link's text."""
+    tag_html = '<span class="tile-tag">%s</span>' % e(tag_text) if tag_text else ""
     return (
-        '<li class="card">\n'
+        '<li class="tile">\n'
         '  <a href="%s">\n'
-        '    <div class="card-media">%s%s</div>\n'
-        '    <div class="card-body"><%s class="card-title">%s</%s>'
-        '<p class="card-meta"><span>%s</span></p></div>\n'
+        '    %s\n'
+        '    <span class="tile-overlay"><%s class="tile-title">%s</%s>%s</span>\n'
         '  </a>\n'
-        '</li>\n' % (href, img(image, sizes), tag(tag_text), heading, e(title), heading, e(year)))
+        '</li>\n' % (href, img(image, TILE_SIZES), heading, e(title), heading, tag_html))
 
 
-def ext_link(link, cls="link-btn"):
-    return ('<a class="%s" href="%s" target="_blank" rel="noopener">%s%s'
+def text_link(link):
+    return ('<a href="%s" target="_blank" rel="noopener">%s'
             '<span class="sr-only"> (opens in a new tab)</span></a>'
-            % (cls, e(link["url"]), e(link["label"]), ICONS["external"]))
+            % (e(link["url"]), e(link["label"])))
+
+
+def button_link(link):
+    return ('<a class="btn btn--outline" href="%s" target="_blank" rel="noopener">%s'
+            '<span class="sr-only"> (opens in a new tab)</span></a>'
+            % (e(link["url"]), e(link["label"])))
 
 
 def video(v, title):
@@ -324,47 +330,56 @@ def video(v, title):
         embed = "https://player.vimeo.com/video/%s?autoplay=1&dnt=1%s" % (
             vid, "#t=%ds" % start if start else "")
     label = "%s: %s" % (title, v["label"])
-    poster_html = img({"src": v["poster"], "alt": ""}, "(min-width: 1100px) 1000px, 92vw") if v.get("poster") else ""
+    poster_html = img({"src": v["poster"], "alt": ""}, "(min-width: 1100px) 1010px, 92vw") if v.get("poster") else ""
     return (
-        '<figure class="video">\n'
+        '<div class="video">\n'
         '  <a class="video-facade" href="%s" data-embed="%s" data-title="%s" target="_blank" rel="noopener">\n'
         '    %s\n'
         '    <span class="video-play">%s<span class="sr-only">Play %s</span></span>\n'
         '  </a>\n'
-        '  <figcaption>%s</figcaption>\n'
-        '</figure>\n'
-        % (e(watch), e(embed), e(label),
-           poster_html,
-           ICONS["play"], e(label), e(v["label"])))
+        '</div>\n'
+        % (e(watch), e(embed), e(label), poster_html, ICONS["play"], e(label)))
 
 
-def credits_dl(credits):
-    if not credits:
-        return ""
-    rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(r), e(n)) for r, n in credits)
-    return '<dl class="credits">%s</dl>' % rows
+def credit_lines(credits, sep=" - "):
+    """Credits as lines like "<b>Writer / Director</b> - Brian M. Tang"."""
+    return "".join('<p class="credit"><strong>%s</strong>%s%s</p>' % (e(r), sep, e(n))
+                   for r, n in credits or [])
 
 
 def pager(items, i, base, label_key="title"):
-    prev_item = items[(i - 1) % len(items)]
-    next_item = items[(i + 1) % len(items)]
-    return (
-        '<nav class="pager wrap" aria-label="More work">\n'
-        '  <a class="pager-prev" href="%s%s/"><span class="pager-dir">Previous</span>'
-        '<span class="pager-title">%s</span></a>\n'
-        '  <a class="pager-next" href="%s%s/"><span class="pager-dir">Next</span>'
-        '<span class="pager-title">%s</span></a>\n'
-        '</nav>\n' % (base, prev_item["slug"], e(prev_item[label_key]),
-                      base, next_item["slug"], e(next_item[label_key])))
+    """Previous / next project. Like the original site it stops at the ends of the list."""
+    parts = []
+    if i > 0:
+        p = items[i - 1]
+        parts.append('<a class="pager-prev" href="%s%s/" rel="prev">%s<span class="sr-only">Previous: </span>'
+                     '<span class="pager-title">%s</span></a>'
+                     % (base, p["slug"], ICONS["prev"], e(p[label_key])))
+    if i < len(items) - 1:
+        p = items[i + 1]
+        parts.append('<a class="pager-next" href="%s%s/" rel="next"><span class="sr-only">Next: </span>'
+                     '<span class="pager-title">%s</span>%s</a>'
+                     % (base, p["slug"], e(p[label_key]), ICONS["next"]))
+    return '<nav class="pager" aria-label="More work">\n  %s\n</nav>\n' % "\n  ".join(parts)
 
 
-def banner(image, eyebrow, title, lead=""):
-    lead_html = '<p class="lead">%s</p>' % e(lead) if lead else ""
+def banner(image, title):
     return (
         '<section class="banner">\n'
         '  <div class="banner-media">%s</div>\n'
-        '  <div class="wrap banner-text"><p class="eyebrow">%s</p><h1>%s</h1>%s</div>\n'
-        '</section>\n' % (img(image, eager=True, extra=position(image)), e(eyebrow), e(title), lead_html))
+        '  <div class="banner-text"><h1>%s</h1></div>\n'
+        '</section>\n' % (img(image, eager=True, extra=position(image)), e(title)))
+
+
+def press_item(p, with_extra=True):
+    extra = ""
+    if with_extra and p.get("extra"):
+        extra = (' <span aria-hidden="true">&middot;</span> <a class="press-extra" href="%s" target="_blank" rel="noopener">%s'
+                 '<span class="sr-only"> (opens in a new tab)</span></a>'
+                 % (e(p["extra"]["url"]), e(p["extra"]["label"])))
+    return ('<li><a href="%s" target="_blank" rel="noopener">%s - <em>%s</em>'
+            '<span class="sr-only"> (opens in a new tab)</span></a>%s</li>'
+            % (e(p["url"]), e(p["outlet"]), e(p["project"]), extra))
 
 
 # --------------------------------------------------------------------------
@@ -377,77 +392,82 @@ def build_home(c):
     for n in home["now"]:
         p = by_slug[n["slug"]]
         now_cards.append(
-            '<li class="now-card">\n'
+            '<li class="feature">\n'
             '  <a href="/producing/%s/">\n'
-            '    <div class="now-media">%s</div>\n'
-            '    <div class="now-body">%s<h3>%s <span class="year">(%s)</span></h3>'
-            '<p>%s</p><span class="more">View project %s</span></div>\n'
+            '    <span class="feature-media">%s</span>\n'
+            '    <h3>%s (%s)</h3>\n'
             '  </a>\n'
-            '</li>\n' % (p["slug"], img(p["thumb"], "(min-width: 900px) 46vw, 92vw"),
-                         tag(p.get("tag")), e(p["title"]), e(p["year"]), e(n["blurb"]),
-                         ICONS["arrow"]))
+            '  <p>%s</p>\n'
+            '</li>\n' % (p["slug"], img(p["thumb"], "(min-width: 900px) 560px, 92vw"),
+                         e(p["title"]), e(p["year"]), e(n["blurb"])))
     featured = "".join(
-        card("/producing/%s/" % s, by_slug[s]["thumb"], by_slug[s]["title"],
-             by_slug[s]["year"], by_slug[s].get("tag", ""))
+        tile("/producing/%s/" % s, by_slug[s]["thumb"], by_slug[s]["title"],
+             by_slug[s].get("tag", ""), heading="h3")
         for s in home["featured"])
-    press = "".join(
-        '<li><a href="%s" target="_blank" rel="noopener"><span class="press-outlet">%s</span>'
-        '<span class="press-project">%s</span><span class="sr-only"> (opens in a new tab)</span></a></li>'
-        % (e(p["url"]), e(p["outlet"]), e(p["project"])) for p in c["press"])
+    press = "".join(press_item(p, with_extra=False) for p in c["press"])
     body = (
-        '<section class="hero">\n'
-        '  <div class="hero-media">%s</div>\n'
-        '  <div class="wrap hero-text">\n'
-        '    <img class="hero-logo" src="/assets/img/site/logo-240.png" width="240" height="240" alt="Brendan Bennett Productions logo">\n'
+        '<section class="splash">\n'
+        '  <div class="splash-media">%s</div>\n'
+        '  <div class="splash-text">\n'
         '    <h1>Brendan Bennett</h1>\n'
-        '    <p class="hero-role">%s</p>\n'
-        '    <p class="hero-intro">%s</p>\n'
-        '    <p class="hero-actions"><a class="btn" href="/producing/">View work</a>'
-        '<a class="btn btn--ghost" href="/contact/">Get in touch</a></p>\n'
+        '    <p class="splash-role">%s</p>\n'
+        '    <p class="splash-actions"><a class="btn btn--cream" href="/producing/">Producing</a>'
+        '<a class="btn btn--cream" href="/writing/">Writing</a></p>\n'
         '  </div>\n'
         '</section>\n'
-        '<section class="section now" aria-labelledby="now-h">\n'
+        '<section class="section" aria-labelledby="now-h">\n'
         '  <div class="wrap">\n'
-        '    <p class="eyebrow">Now &middot; In post-production</p>\n'
-        '    <h2 id="now-h" class="section-title">%s</h2>\n'
-        '    <ul class="now-grid">%s</ul>\n'
+        '    <h2 id="now-h" class="section-title">Now</h2>\n'
+        '    <p class="section-lead">%s</p>\n'
+        '    <ul class="features">%s</ul>\n'
         '  </div>\n'
         '</section>\n'
         '<section class="section" aria-labelledby="sel-h">\n'
         '  <div class="wrap">\n'
-        '    <div class="section-head"><h2 id="sel-h" class="section-title">Selected work</h2>'
-        '<a class="text-link" href="/producing/">All producing work %s</a></div>\n'
-        '    <ul class="grid">%s</ul>\n'
+        '    <h2 id="sel-h" class="section-title">Selected work</h2>\n'
+        '    <ul class="tiles">%s</ul>\n'
+        '    <p class="section-more"><a href="/producing/">All producing work</a></p>\n'
         '  </div>\n'
         '</section>\n'
-        '<section class="section press-strip" aria-labelledby="press-h">\n'
+        '<section class="section" aria-labelledby="press-h">\n'
         '  <div class="wrap">\n'
-        '    <h2 id="press-h" class="eyebrow">Press</h2>\n'
+        '    <h2 id="press-h" class="section-title">Press</h2>\n'
         '    <ul class="press-list">%s</ul>\n'
         '  </div>\n'
         '</section>\n'
         '<section class="section cta" aria-labelledby="cta-h">\n'
-        '  <div class="wrap cta-inner">\n'
+        '  <div class="wrap">\n'
         '    <h2 id="cta-h" class="section-title">Get in touch</h2>\n'
         '    <p>For projects, scripts and collaborations.</p>\n'
-        '    <p class="hero-actions"><a class="btn" href="/contact/">Contact Brendan</a>'
-        '<a class="btn btn--ghost" href="mailto:%s">%s</a></p>\n'
+        '    <p class="cta-actions"><a class="btn btn--solid" href="/contact/">Contact Brendan</a></p>\n'
+        '    <p><a href="mailto:%s">%s</a></p>\n'
         '  </div>\n'
         '</section>\n'
-        % (img(home["hero"], eager=True), e(site["roles"]), e(site["intro"]),
-           e(home["now_heading"]), "".join(now_cards), ICONS["arrow"], featured, press,
+        % (img(home["hero"], eager=True, extra=position(home["hero"])),
+           e(site.get("tagline") or site["roles"]),
+           e(home["now_heading"]), "".join(now_cards), featured, press,
            e(site["email"]), e(site["email"])))
     write("/", page(site, "/", "Brendan Bennett — Producer · Writer", site["description"],
-                    body, active="/", body_class="home"))
+                    body, active="/", body_class="home", show_header=False))
+
+
+def project_side(logline, buttons, links, extras=""):
+    side = []
+    if logline:
+        side.append('<p class="logline">%s</p>' % e(logline))
+    if buttons:
+        side.append('<p class="project-buttons">%s</p>' % "".join(buttons))
+    if links:
+        side.append('<ul class="project-links">%s</ul>' % "".join("<li>%s</li>" % l for l in links))
+    return "".join(side) + extras
 
 
 def build_producing(c):
     site = c["site"]
-    cards = "".join(card("/producing/%s/" % p["slug"], p["thumb"], p["title"], p["year"],
-                         p.get("tag", ""), heading="h2") for p in c["projects"])
-    body = (banner(c["producing_banner"], "Work", "Producing")
-            + '<section class="section section--tight"><div class="wrap">'
-              '<ul class="grid">%s</ul></div></section>\n' % cards)
+    tiles = "".join(tile("/producing/%s/" % p["slug"], p["thumb"], p["title"], p.get("tag", ""))
+                    for p in c["projects"])
+    body = (banner(c["producing_banner"], "Producing")
+            + '<section class="tiles-section"><ul class="tiles">%s</ul></section>\n' % tiles)
     write("/producing/", page(site, "/producing/", "Producing",
                               "Films, shorts and keynotes produced by Brendan Bennett, "
                               "including Dog Years, Nadhi, Kodama and Milk Teeth.",
@@ -456,49 +476,39 @@ def build_producing(c):
     projects = c["projects"]
     for i, p in enumerate(projects):
         title = p.get("page_title", p["title"])
-        parts = []
-        if p.get("logline"):
-            parts.append('<p class="logline">%s</p>' % e(p["logline"]))
+        info = ['<h1>%s (%s)</h1>' % (e(title), e(p["year"]))]
         if p.get("status"):
-            parts.append('<p class="status">%s</p>' % e(p["status"]))
-        side = [credits_dl(p.get("credits"))]
-        if p.get("notes"):
-            side.append('<ul class="notes">%s</ul>'
-                        % "".join("<li>%s</li>" % e(n) for n in p["notes"]))
-        if p.get("links"):
-            side.append('<div class="links">%s</div>' % "".join(ext_link(l) for l in p["links"]))
-        extras = []
+            info.append('<p class="status">%s</p>' % e(p["status"]))
+        info.append(credit_lines(p.get("credits")))
+        info += ['<p class="note">%s</p>' % e(n) for n in p.get("notes") or []]
+        # A "Watch ..." link is the main call to action (outlined pill); the rest are text links.
+        buttons = [button_link(l) for l in p.get("links") or [] if l["label"].lower().startswith("watch")]
+        links = [text_link(l) for l in p.get("links") or [] if not l["label"].lower().startswith("watch")]
+        extras = ""
         if p.get("laurels"):
-            ls = []
-            for l in p["laurels"]:
-                cls = "laurel laurel--%s%s" % (l.get("treatment", "none"),
-                                               " laurel--small" if l.get("small") else "")
-                ls.append('<li class="%s">%s</li>' % (cls, img(l, "(min-width: 700px) 520px, 90vw")))
-            extras.append('<section class="block" aria-label="Festivals and recognition">'
-                          '<ul class="laurels">%s</ul></section>' % "".join(ls))
+            ls = "".join('<li class="laurel%s">%s</li>'
+                         % (" laurel--small" if l.get("small") else "",
+                            img(l, "(min-width: 900px) 420px, 90vw")) for l in p["laurels"])
+            extras += '<ul class="laurels" aria-label="Festivals and recognition">%s</ul>' % ls
         if p.get("partners"):
             pt = p["partners"]
-            extras.append('<section class="block"><h2 class="eyebrow">%s</h2>'
-                          '<div class="laurel laurel--panel partners">%s</div></section>'
-                          % (e(pt["label"]), img(pt, "(min-width: 900px) 760px, 90vw")))
-        if p.get("videos"):
-            extras.append('<section class="block" aria-label="Video"><div class="videos">%s</div></section>'
-                          % "".join(video(v, title) for v in p["videos"]))
+            extras += ('<div class="partners"><h2 class="label">%s</h2>%s</div>'
+                       % (e(pt["label"]), img(pt, "(min-width: 900px) 420px, 90vw")))
+        videos = "".join(
+            '<section class="project-video" aria-labelledby="%s-v%d">'
+            '<h2 class="video-heading" id="%s-v%d">%s</h2>%s</section>\n'
+            % (p["slug"], n, p["slug"], n, e(v["label"]), video(v, title))
+            for n, v in enumerate(p.get("videos") or []))
         body = (
             '<article class="project">\n'
             '  <div class="project-hero">%s</div>\n'
-            '  <div class="wrap project-head">\n'
-            '    <p class="eyebrow"><a href="/producing/">Producing</a></p>\n'
-            '    <h1>%s <span class="year">(%s)</span></h1>\n'
-            '    %s\n'
-            '  </div>\n'
+            '  %s'
             '  <div class="wrap project-body">\n'
-            '    <div class="project-main">%s</div>\n'
-            '    <aside class="project-side" aria-label="Credits">%s</aside>\n'
+            '    <div class="project-info">%s</div>\n'
+            '    <div class="project-side">%s</div>\n'
             '  </div>\n'
-            '  <div class="wrap project-extras">%s</div>\n'
-            '</article>\n' % (img(p["hero"], eager=True), e(title), e(p["year"]),
-                              tag(p.get("tag")), "".join(parts), "".join(side), "".join(extras))
+            '</article>\n' % (img(p["hero"], eager=True, extra=position(p["hero"])), videos,
+                              "".join(info), project_side(p.get("logline"), buttons, links, extras))
             + pager(projects, i, "/producing/"))
         desc = "%s (%s). %s" % (title, p["year"], p.get("logline") or
                                 "Produced by Brendan Bennett.")
@@ -515,48 +525,39 @@ def build_producing(c):
 def build_writing(c):
     site = c["site"]
     items = c["writing"]
-    cards = "".join(card("/writing/%s/" % w["slug"], w["image"], w["title"], w["year"], heading="h2")
-                    for w in items)
-    body = (banner(c["writing_banner"], "Work", "Writing")
-            + '<section class="section section--tight"><div class="wrap">'
-              '<ul class="grid grid--3">%s</ul></div></section>\n' % cards)
+    tiles = "".join(tile("/writing/%s/" % w["slug"], w["image"], w["title"]) for w in items)
+    body = (banner(c["writing_banner"], "Writing")
+            + '<section class="tiles-section"><ul class="tiles">%s</ul></section>\n' % tiles)
     write("/writing/", page(site, "/writing/", "Writing",
                             "Screenplays, pilots and essays by Brendan Bennett.",
                             body, active="/writing/"))
     for i, w in enumerate(items):
         title = w.get("page_title", w["title"])
-        main = []
+        info = ['<h1>%s (%s)</h1>' % (e(title), e(w["year"]))]
         if w.get("subtitle"):
-            main.append('<p class="subtitle">%s</p>' % e(w["subtitle"]))
-        if w.get("logline"):
-            main.append('<p class="logline">%s</p>' % e(w["logline"]))
-        if w.get("accolades"):
-            main.append('<h2 class="eyebrow">Accolades</h2><ul class="accolades">%s</ul>'
-                        % "".join("<li>%s</li>" % e(a) for a in w["accolades"]))
-        side = [credits_dl(w.get("credits"))]
+            info.append('<p class="subtitle">%s</p>' % e(w["subtitle"]))
         if w.get("length"):
-            side.append('<p class="notes-line">%s</p>' % e(w["length"]))
+            info.append('<p class="note">%s</p>' % e(w["length"]))
+        info.append(credit_lines(w.get("credits"), " "))
+        if w.get("accolades"):
+            info.append('<h2 class="label">Accolades</h2><ul class="accolades">%s</ul>'
+                        % "".join("<li>%s</li>" % e(a) for a in w["accolades"]))
+        buttons = [button_link(l) for l in w.get("links") or []]
+        extras = ""
         if w.get("availability"):
             subject = "Script request: %s" % w["title"]
-            side.append('<p class="status">%s</p><p><a class="btn" href="/contact/?subject=%s">'
-                        'Request the script</a></p>'
-                        % (e(w["availability"]), urllib.parse.quote(subject)))
-        if w.get("links"):
-            side.append('<div class="links">%s</div>'
-                        % "".join(ext_link(l, "btn") for l in w["links"]))
+            extras = ('<p class="status">%s</p><p class="project-buttons"><a class="btn btn--outline" '
+                      'href="/contact/?subject=%s">Request the script</a></p>'
+                      % (e(w["availability"]), urllib.parse.quote(subject)))
         body = (
             '<article class="project project--writing">\n'
-            '  <div class="project-hero">%s</div>\n'
-            '  <div class="wrap project-head">\n'
-            '    <p class="eyebrow"><a href="/writing/">Writing</a></p>\n'
-            '    <h1>%s <span class="year">(%s)</span></h1>\n'
-            '  </div>\n'
+            '  <div class="project-hero project-hero--short">%s</div>\n'
             '  <div class="wrap project-body">\n'
-            '    <div class="project-main">%s</div>\n'
-            '    <aside class="project-side" aria-label="Details">%s</aside>\n'
+            '    <div class="project-info">%s</div>\n'
+            '    <div class="project-side">%s</div>\n'
             '  </div>\n'
-            '</article>\n' % (img(w["image"], eager=True), e(title), e(w["year"]),
-                              "".join(main), "".join(side))
+            '</article>\n' % (img(w["image"], eager=True, extra=position(w["image"])), "".join(info),
+                              project_side(w.get("logline"), buttons, [], extras))
             + pager(items, i, "/writing/"))
         desc = "%s (%s), written by Brendan Bennett." % (title.title() if title.isupper() else title, w["year"])
         if w.get("logline"):
@@ -571,30 +572,22 @@ def build_writing(c):
 def build_about(c):
     site, about = c["site"], c["about"]
     bio = "".join("<p>%s</p>" % para for para in about["bio_html"])  # trusted HTML
-    press = []
-    for p in c["press"]:
-        extra = ""
-        if p.get("extra"):
-            extra = (' <a class="press-extra" href="%s" target="_blank" rel="noopener">%s'
-                     '<span class="sr-only"> (opens in a new tab)</span></a>'
-                     % (e(p["extra"]["url"]), e(p["extra"]["label"])))
-        press.append('<li><a href="%s" target="_blank" rel="noopener">%s &mdash; %s%s'
-                     '<span class="sr-only"> (opens in a new tab)</span></a>%s</li>'
-                     % (e(p["url"]), e(p["outlet"]), e(p["project"]), ICONS["external"], extra))
+    press = "".join(press_item(p) for p in c["press"])
     body = (
-        banner(about["banner"], "About", "Brendan Bennett", site["roles"])
-        + '<section class="section section--tight"><div class="wrap about">\n'
-          '  <div class="about-photo">%s</div>\n'
-          '  <div class="about-text prose">%s\n'
-          '    <h2 class="eyebrow">Press</h2>\n'
-          '    <ul class="press-links">%s</ul>\n'
-          '    <h2 class="eyebrow">Contact</h2>\n'
-          '    <p><a href="mailto:%s">%s</a></p>\n'
-          '    <p><a class="btn" href="/contact/">Send a message</a></p>\n'
+        banner(about["banner"], "About")
+        + '<section class="about-section"><div class="wrap">\n'
+          '  <div class="about">\n'
+          '    <div class="about-bio">%s</div>\n'
+          '    <div class="about-photo">%s</div>\n'
+          '  </div>\n'
+          '  <div class="about-meta">\n'
+          '    <div class="about-contact"><h2 class="label">Contact</h2>'
+          '<p><a href="mailto:%s">%s</a></p><p><a href="/contact/">Send a message</a></p></div>\n'
+          '    <div class="about-press"><h2 class="label">Press</h2><ul class="press-links">%s</ul></div>\n'
           '  </div>\n'
           '</div></section>\n'
-        % (img(about["headshot"], "(min-width: 900px) 420px, 92vw", eager=True), bio, "".join(press),
-           e(site["email"]), e(site["email"])))
+        % (bio, img(about["headshot"], "(min-width: 900px) 400px, 80vw"),
+           e(site["email"]), e(site["email"]), press))
     write("/about/", page(site, "/about/", "About",
                           "Brendan Bennett is a producer and writer originally from Bainbridge "
                           "Island, Washington, and a graduate of the USC School of Cinematic Arts.",
@@ -604,11 +597,11 @@ def build_about(c):
 def build_contact(c):
     site = c["site"]
     body = (
-        '<section class="section contact-section"><div class="wrap contact">\n'
+        banner(c.get("contact_banner") or c["about"]["banner"], "Contact")
+        + '<section class="contact-section"><div class="wrap contact">\n'
         '  <div class="contact-intro">\n'
-        '    <p class="eyebrow">Contact</p>\n'
-        '    <h1>Get in touch</h1>\n'
-        '    <p class="lead">For projects, scripts and collaborations, send a message or email directly.</p>\n'
+        '    <h2>Get in touch</h2>\n'
+        '    <p>For projects, scripts and collaborations, send a message or email directly.</p>\n'
         '    <p><a class="contact-email" href="mailto:%s">%s</a></p>\n'
         '    %s\n'
         '  </div>\n'
@@ -624,11 +617,11 @@ def build_contact(c):
         '    <div class="hp" aria-hidden="true"><label for="cf-website">Leave this field empty</label>'
         '<input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>\n'
         '    <p class="form-note">* Required</p>\n'
-        '    <button class="btn" type="submit">Send message</button>\n'
+        '    <button class="btn btn--solid" type="submit">Send message</button>\n'
         '    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>\n'
         '  </form>\n'
         '</div></section>\n'
-        % (e(site["email"]), e(site["email"]), socials(site, "socials socials--lg"), e(site["email"])))
+        % (e(site["email"]), e(site["email"]), socials(site, "socials socials--olive"), e(site["email"])))
     write("/contact/", page(site, "/contact/", "Contact",
                             "Contact Brendan Bennett, producer and writer.",
                             body, active="/contact/", scripts=["/assets/js/contact.js"]))
@@ -637,15 +630,15 @@ def build_contact(c):
 def build_404(c):
     site = c["site"]
     body = (
-        '<section class="section notfound"><div class="wrap">\n'
-        '  <p class="eyebrow">404</p>\n'
+        '<section class="notfound"><div class="wrap">\n'
         '  <h1>This page isn’t here.</h1>\n'
-        '  <p class="lead">The page you were looking for has moved or doesn’t exist.</p>\n'
-        '  <p class="hero-actions"><a class="btn" href="/">Back to home</a>'
-        '<a class="btn btn--ghost" href="/producing/">See the work</a></p>\n'
+        '  <p>The page you were looking for has moved or doesn’t exist.</p>\n'
+        '  <p class="cta-actions"><a class="btn btn--solid" href="/">Back to home</a>'
+        '<a class="btn btn--outline" href="/producing/">See the work</a></p>\n'
         '</div></section>\n')
     write("/404.html", page(site, "/404.html", "Page not found",
-                            "This page could not be found.", body, noindex=True, canonical=False))
+                            "This page could not be found.", body, noindex=True, canonical=False,
+                            body_class="solid-header"))
 
 
 def build_redirects(c):
@@ -658,8 +651,8 @@ def build_redirects(c):
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<link rel="canonical" href="%s">\n'
             '<meta http-equiv="refresh" content="0; url=%s">\n'
-            '<style>body{background:#0b0b0c;color:#f2efe9;font:16px/1.5 system-ui,sans-serif;'
-            'padding:3rem 1rem;text-align:center}a{color:#e0b872}</style>\n'
+            '<style>body{background:#f4f3e8;color:#4c5938;font:16px/1.5 system-ui,sans-serif;'
+            'padding:3rem 1rem;text-align:center}a{color:#25261c}</style>\n'
             '</head>\n<body>\n<p>This page has moved to <a href="%s">%s</a>.</p>\n'
             '</body>\n</html>\n' % (e(target), e(new), e(new), e(target)))
         write("/%s/" % old, doc)
@@ -791,6 +784,7 @@ def validate(c):
     check_image(c["home"], "hero", "home")
     check_image(c, "producing_banner", "producing_banner")
     check_image(c, "writing_banner", "writing_banner")
+    check_image(c, "contact_banner", "contact_banner", required=False)
     check_image(c["about"], "headshot", "about")
     check_image(c["about"], "banner", "about")
     return errors

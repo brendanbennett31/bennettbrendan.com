@@ -10,7 +10,21 @@
 
 ## Status
 - Milestones 1–5 (scrape, layout, home/grid, project pages, about/contact) are built, tested, and pushed to branch `claude/gallant-carson-1d3fi5`.
-- Milestone 6 (go live) is waiting on Brendan: enable Pages, DNS, Formspree ID. Steps are in README.md.
+- Restyle to the original look is done (session 2).
+- Milestone 6 (go live) is on hold until Brendan finishes reviewing; then it waits on him to: enable Pages, DNS, Formspree ID. Steps are in README.md.
+
+## Session 2 (2026-11-29): restyle to match the original
+- Brendan asked for a look closer to the original: cream #F4F3E8, olive #4C5938, Alice + Work Sans.
+- Restyled to match:
+  - full-screen splash on Home
+  - transparent header on inner pages (nav left, logo center, socials right)
+  - 2-column hover grid
+  - two-column project pages
+  - "— Brendan Bennett —" footer
+- Kept from the rebuild: Contact page, click-to-load trailers, redirects, accessibility fixes, and the sections below the splash (Now / Selected work / Press / Get in touch).
+- Mobile grid tiles show a small caption, because there's no hover on phones.
+- Tested: build up to date, 0 broken links, no overflow at 320–1440, redirects OK, Lighthouse mobile 100s.
+- Still NOT merged or live. Brendan wants to keep iterating before merging and cancelling Squarespace.
 
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.

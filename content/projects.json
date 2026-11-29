@@ -2,6 +2,7 @@
   "site": {
     "name": "Brendan Bennett",
     "roles": "Producer · Writer",
+    "tagline": "Producer - Writer",
     "url": "https://www.bennettbrendan.com",
     "email": "brendanbennett31@gmail.com",
     "description": "Brendan Bennett is a producer and writer. Dog Years and Nadhi, two independent features he produced, are currently in post-production.",
@@ -26,6 +27,7 @@
   },
 
   "producing_banner": {"src": "/assets/img/site/producing-banner.jpg", "alt": "A snowy mountain range at dusk", "position": "50% 80%"},
+  "contact_banner": {"src": "/assets/img/site/about-banner.jpg", "alt": "A yellow tent pitched on a snowy mountainside at dusk", "position": "50% 88%"},
   "writing_banner": {"src": "/assets/img/site/writing-banner.jpg", "alt": "A small group of people standing on a snowy ridge at sunset"},
 
   "projects": [
@@ -76,8 +78,8 @@
         {"label": "Trailer", "provider": "youtube", "id": "HWIlsgzHNv8", "poster": "/assets/img/kodama/thumb.jpg"}
       ],
       "laurels": [
-        {"src": "/assets/img/kodama/laurel-sxsw.png", "alt": "SXSW Film & TV Festival 2023 Official Selection", "treatment": "invert"},
-        {"src": "/assets/img/kodama/agbo-logo.png", "alt": "AGBO", "treatment": "invert", "small": true}
+        {"src": "/assets/img/kodama/laurel-sxsw.png", "alt": "SXSW Film & TV Festival 2023 Official Selection"},
+        {"src": "/assets/img/kodama/agbo-logo.png", "alt": "AGBO", "small": true}
       ],
       "links": [
         {"label": "Watch Kodama Here", "url": "https://www.youtube.com/watch?v=Jvqvo5OwCH0"},
@@ -102,7 +104,7 @@
         {"label": "Trailer", "provider": "vimeo", "id": "386860982", "poster": "/assets/img/milkteeth/thumb.jpg"}
       ],
       "laurels": [
-        {"src": "/assets/img/milkteeth/laurels.png", "alt": "Milk Teeth festival laurels: Sitges 2020, NFFTY 2020 nominee, Fantasia 2020, CAA Moebius, L'Etrange Festival 2020, Aesthetica Short Film Festival 2020, Newport Beach Film Fest 2020, FilmQuest 2020, Catalina Film Festival 2020, Fine Cut Festival of Films, First Look, Horrible Imaginings 2020 nominee, Copenhagen Short Film Festival 2020, Fantastic Fest Celebration 2020", "treatment": "panel"}
+        {"src": "/assets/img/milkteeth/laurels.png", "alt": "Milk Teeth festival laurels: Sitges 2020, NFFTY 2020 nominee, Fantasia 2020, CAA Moebius, L'Etrange Festival 2020, Aesthetica Short Film Festival 2020, Newport Beach Film Fest 2020, FilmQuest 2020, Catalina Film Festival 2020, Fine Cut Festival of Films, First Look, Horrible Imaginings 2020 nominee, Copenhagen Short Film Festival 2020, Fantastic Fest Celebration 2020"}
       ],
       "links": [
         {"label": "Watch Milk Teeth Here", "url": "https://www.youtube.com/watch?v=wtecRgmowFk"},
@@ -150,7 +152,7 @@
       "notes": ["Brendan Bennett Productions"],
       "logline": "After the sudden death of her grandfather, 13-year-old Alex gathers with her extended family to mourn. Despite the grief around her, all Alex can think about is whether or not she can stomach looking in the open casket.",
       "laurels": [
-        {"src": "/assets/img/open-casket/laurel-la-shorts.png", "alt": "LA Shorts International Film Festival 2025 Official Selection", "treatment": "invert"}
+        {"src": "/assets/img/open-casket/laurel-la-shorts.png", "alt": "LA Shorts International Film Festival 2025 Official Selection"}
       ]
     },
     {
@@ -192,7 +194,7 @@
         {"label": "Video", "provider": "youtube", "id": "DLtWPc01uhI", "start": 1, "poster": "/assets/img/houserules/thumb.jpg"}
       ],
       "laurels": [
-        {"src": "/assets/img/houserules/laurels.png", "alt": "House Rules festival laurels: 46th Asian American International Film Festival New York 2023, San Diego Asian Film Festival 2023, Seattle Asian American Film Festival, Viet Film Fest 2023", "treatment": "invert"}
+        {"src": "/assets/img/houserules/laurels.png", "alt": "House Rules festival laurels: 46th Asian American International Film Festival New York 2023, San Diego Asian Film Festival 2023, Seattle Asian American Film Festival, Viet Film Fest 2023"}
       ]
     },
     {
@@ -212,7 +214,7 @@
         {"label": "Video", "provider": "vimeo", "id": "737071891", "poster": "/assets/img/a-reason-to/thumb.jpg"}
       ],
       "laurels": [
-        {"src": "/assets/img/a-reason-to/laurels.png", "alt": "a reason to festival laurels: LA Shorts International Film Festival 2023, NFFTY Audience Award 2023, Catalina Film Festival 2023, Pasadena International Film Festival 2023, IFS Film Festival Los Angeles 2023, Film Shortage 2023", "treatment": "panel"}
+        {"src": "/assets/img/a-reason-to/laurels.png", "alt": "a reason to festival laurels: LA Shorts International Film Festival 2023, NFFTY Audience Award 2023, Catalina Film Festival 2023, Pasadena International Film Festival 2023, IFS Film Festival Los Angeles 2023, Film Shortage 2023"}
       ]
     },
     {
@@ -232,7 +234,7 @@
         {"label": "Behind the Scenes", "provider": "youtube", "id": "-Du6WMoTW54", "poster": "/assets/img/away/hero.jpg"}
       ],
       "laurels": [
-        {"src": "/assets/img/away/laurels.png", "alt": "42nd Annual Telly Awards: two Gold, one Silver and two Bronze winner", "treatment": "panel"}
+        {"src": "/assets/img/away/laurels.png", "alt": "42nd Annual Telly Awards: two Gold, one Silver and two Bronze winner"}
       ]
     },
     {
@@ -284,7 +286,7 @@
         {"label": "Trailer", "provider": "vimeo", "id": "492289404", "poster": "/assets/img/cutionerexe/thumb.jpg"}
       ],
       "laurels": [
-        {"src": "/assets/img/cutionerexe/laurel-siff.png", "alt": "Official Selection, Seattle International Film Festival 2019", "treatment": "invert"}
+        {"src": "/assets/img/cutionerexe/laurel-siff.png", "alt": "Official Selection, Seattle International Film Festival 2019"}
       ]
     },
     {
@@ -343,7 +345,7 @@
 
   "about": {
     "headshot": {"src": "/assets/img/site/headshot.jpg", "alt": "Black and white portrait of Brendan Bennett wearing glasses and a cap"},
-    "banner": {"src": "/assets/img/site/about-banner.jpg", "alt": "A yellow tent pitched on a snowy mountainside at dusk", "position": "50% 100%"},
+    "banner": {"src": "/assets/img/site/about-banner.jpg", "alt": "Dusk sky above a yellow tent on a snowy mountainside", "position": "50% 50%"},
     "bio_html": [
       "Brendan Bennett is a producer and writer originally from Bainbridge Island, Washington. He recently wrapped two independent features he produced: <a href=\"/producing/dog-years/\"><em>Dog Years</em></a>, starring Leah Lewis (The Half of It, Matlock) and Xolo Maridueña (Blue Beetle, Cobra Kai), in collaboration with Full Spectrum Features and Buffalo 8, and <a href=\"/producing/nadhi/\"><em>Nadhi</em></a>, shot on location in Hyderabad, India, starring Nandita Das (Firaaq, Fire) and Nassar (Baahubali, Fair Game). Both films are currently in post-production.",
       "His previous work includes the short film <a href=\"/producing/kodama/\"><em>Kodama</em></a>, which premiered at SXSW in 2023, where it was nominated for the Grand Jury Award. As well as other projects which have screened at major festivals across the U.S. and Europe, garnered over 12 million views online, and earned recognition from the Directors Guild of America, the American Society of Cinematographers, and the Telly Awards.",

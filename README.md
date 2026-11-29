@@ -7,7 +7,7 @@ Portfolio site for Brendan Bennett, producer and writer. It's plain HTML, CSS an
 ```
 content/projects.json   all the words, credits, links and image paths
 tools/build.py          regenerates every page from projects.json
-assets/css/site.css     the one stylesheet (colours/fonts are variables at the top)
+assets/css/site.css     the one stylesheet (cream/olive colours and Alice/Work Sans fonts are variables at the top)
 assets/js/site.js       mobile menu + click-to-play videos
 assets/js/contact.js    contact form (Formspree ID goes here)
 assets/img/<slug>/      images for each project
@@ -37,13 +37,15 @@ Copy an existing entry in `"projects"` and change it. The build checks everythin
 Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/assets/img/...", "alt": "description"}`, and the file must exist. `year` can be a number or text. In a video, `provider` and `id` are required; `label` defaults to "Video" and `poster` defaults to the project's grid image. `start` (seconds) is optional.
 
 - `slug` becomes the URL: `/producing/<slug>/`.
-- `title` is shown on the grid. The optional `page_title` is shown on the project page if it should be different.
-- `tag` is the grid badge (`"In Post"` or `"Coming Soon"`). `status` is the line shown on the project page.
+- `title` is shown on the grid (over the image when you hover, or as a caption on phones) and in the previous/next links. The optional `page_title` is shown on the project page if it should be different.
+- `tag` is a small line under the title on the grid (`"In Post"` or `"Coming Soon"`). `status` is the line shown on the project page.
 - `credits` is a list of `["Role", "Names"]` pairs. `notes` holds extra lines (company, location, etc.).
 - `videos`: `{"label": "Trailer", "provider": "youtube" | "vimeo", "id": "...", "start": 49, "poster": "/assets/img/..."}`.
-- `laurels`: set `"treatment": "invert"` for black-on-transparent laurels (they turn white). Use `"panel"` for colour ones (they sit on a light card).
-- `links`: `{"label": "Press", "url": "https://..."}`.
+- `laurels`: shown as-is on the cream background, so black or colour artwork on a transparent background both work. Add `"small": true` for a logo that should sit smaller (like the AGBO logo).
+- `links`: `{"label": "Press", "url": "https://..."}`. A link whose label starts with "Watch" becomes the outlined button; the rest are plain underlined links.
 - `featured` in the `"home"` section lists which projects show up under "Selected work" on the home page.
+- Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `writing_banner`, `about.banner`, `contact_banner`) use this.
+- `site.tagline` is the line under the name on the home page ("Producer - Writer").
 
 Then add the images. This needs Pillow (`pip install pillow`):
 
