@@ -32,7 +32,16 @@
 - Added The Rooster Prince (2026):
   - Brendan is Co-Producer; writer/director Josh Penn Soskin; starring Shia LaBeouf, Jackson White, Melissa Leo.
   - Info and still come from Variety (July 2026); Brendan confirmed the still is OK to use.
-- Preview link published for review. Still not merged or live.
+- Rooster Prince credits:
+  - Producers (in this order): Lije Sarki, Cameron Fuller, Graham Patrick Martin, Evan Silverberg.
+  - Production companies: 1993, Entertainment 360, Buckwild, Tricky Knot.
+  - Press link labelled "Variety".
+- Bio updated and approved by Brendan:
+  - adds the Rooster Prince co-producer credit
+  - "in post-production" line removed
+  - two grammar fixes
+- Preview: https://claude.ai/artifact/Vm2RNttmudmcGRkt4vmhFi (private).
+- Still not merged or live.
 
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
