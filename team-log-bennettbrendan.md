@@ -66,6 +66,15 @@
 - Grain is now unblurred single-device-pixel noise at opacity .24. Squarespace's measures about .3 on the same sky patch, so ours is about 25% lighter.
 - Lighthouse: home and Kodama 100s, TBT 0 ms.
 
+## Session 7 (2026-11-30)
+- The grain looked jittery: 24 fps on a 60 Hz screen made frames alternate between 2 and 3 refreshes, and swapping images could stall on decoding.
+  - Now one canvas repaints a random pattern at a random offset on every refresh, capped at 60 fps. Measured 16.4–16.8 ms between frames.
+- Grain is now on the cream background too, with text kept above it:
+  - Stacking order: cream and photos, then grain, then lifted text blocks.
+  - Blend changed to hard-light at .15 so the grain reads equally on cream and on photos.
+- Features are three across in poster (3:4) tiles; Dog Years is positioned 36% 50%. They stack on phones.
+- Lighthouse: home 100s, producing 98/100/100/100, TBT 0 ms.
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.

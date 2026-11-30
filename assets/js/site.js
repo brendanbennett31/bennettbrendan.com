@@ -57,12 +57,12 @@
   /* ---- Film grain ----
      Real grain is different in every frame, so instead of moving one noise image around
      (which the eye reads as a sliding pattern), we draw a handful of independent noise
-     frames once and swap between them at film speed, each at a random offset.
+     frames once and paint a random one, at a random offset, on every screen refresh.
      Each speck is one device pixel (fine and sharp, like the original site's grain), and
-     the layer uses an overlay blend so it shows most in the mid-tones, like film.
+     the layer uses a hard-light blend (see site.css) so it reads on photos and on cream alike.
      With reduced motion we show one still frame; without JS, CSS shows a static PNG. */
   (function () {
-    var SIZE = 256, FRAMES = 12, FPS = 24;
+    var SIZE = 256, FRAMES = 16;
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var dpr = Math.min(window.devicePixelRatio || 1, 3);
 
@@ -81,41 +81,46 @@
       return c;
     }
 
-    var layer = document.createElement("div");
-    layer.className = "grain";
-    layer.setAttribute("aria-hidden", "true");
-    layer.style.backgroundSize = (SIZE / dpr) + "px " + (SIZE / dpr) + "px";
-    var urls = [];
-    var count = still ? 1 : FRAMES;
-    // Draw one frame per idle moment so the page never stalls while the grain is made.
-    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 50); };
-    function addFrame() {
-      makeFrame().toBlob(function (blob) {
-        if (blob) {
-          urls.push(URL.createObjectURL(blob));
-          if (urls.length === 1) {
-            layer.style.backgroundImage = "url(" + urls[0] + ")";
-            document.body.appendChild(layer);
-            if (!still) requestAnimationFrame(tick);
-          }
-        }
-        if (urls.length < count) idle(addFrame);
-      });
-    }
-    idle(addFrame);
+    // One canvas, redrawn on every screen refresh (capped at 60 fps) with a random frame at a
+    // random offset. Steady timing and no image swapping keep the motion smooth.
+    var canvas = document.createElement("canvas");
+    canvas.className = "grain";
+    canvas.setAttribute("aria-hidden", "true");
+    var ctx = canvas.getContext("2d");
+    var patterns = [], count = still ? 1 : FRAMES, current = -1, last = 0;
 
-    var last = 0, current = 0;
+    function size() {
+      canvas.width = Math.ceil(window.innerWidth * dpr);
+      canvas.height = Math.ceil(window.innerHeight * dpr);
+      draw();
+    }
+    function draw() {
+      if (!patterns.length) return;
+      var next = Math.floor(Math.random() * patterns.length);
+      if (patterns.length > 1 && next === current) next = (next + 1) % patterns.length;
+      current = next;
+      var ox = Math.floor(Math.random() * SIZE), oy = Math.floor(Math.random() * SIZE);
+      ctx.setTransform(1, 0, 0, 1, ox, oy);
+      ctx.fillStyle = patterns[current];
+      ctx.fillRect(-ox, -oy, canvas.width, canvas.height);
+    }
     function tick(now) {
-      if (now - last >= 1000 / FPS && urls.length > 1) {
-        last = now;
-        var next = Math.floor(Math.random() * (urls.length - 1));
-        if (next >= current) next++;  // never show the same frame twice in a row
-        current = next;
-        layer.style.backgroundImage = "url(" + urls[current] + ")";
-        layer.style.backgroundPosition =
-          Math.floor(Math.random() * SIZE / dpr) + "px " + Math.floor(Math.random() * SIZE / dpr) + "px";
-      }
+      if (now - last >= 15) { last = now; draw(); }
       requestAnimationFrame(tick);
     }
+
+    // Draw one noise frame per idle moment so the page never stalls while the grain is made.
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 50); };
+    function addFrame() {
+      patterns.push(ctx.createPattern(makeFrame(), "repeat"));
+      if (patterns.length === 1) {
+        document.body.appendChild(canvas);
+        size();
+        window.addEventListener("resize", size);
+        if (!still) requestAnimationFrame(tick);
+      }
+      if (patterns.length < count) idle(addFrame);
+    }
+    idle(addFrame);
   })();
 })();

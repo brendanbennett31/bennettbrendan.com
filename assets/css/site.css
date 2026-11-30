@@ -156,7 +156,7 @@ strong { font-weight: 600; }
 
 /* ---------- Home splash ---------- */
 .splash {
-  position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 440px;
+  position: relative; height: 100vh; height: 100svh; min-height: 440px;
   display: flex; align-items: center; justify-content: center; text-align: center;
   padding: 14vh 1.5rem 2rem; color: var(--cream);
 }
@@ -182,7 +182,7 @@ strong { font-weight: 600; }
 
 /* ---------- Page banner: photo, overlaid header, centred title ---------- */
 .banner {
-  position: relative; isolation: isolate; height: clamp(360px, 64vh, 680px);
+  position: relative; height: clamp(360px, 64vh, 680px);
   display: flex; align-items: center; justify-content: center; text-align: center;
   padding: var(--header-h) 1.5rem 0; color: var(--cream);
 }
@@ -210,11 +210,12 @@ strong { font-weight: 600; }
 .tiles-section { padding: 46px 23px clamp(2rem, 5vw, 3rem); }
 .tiles-section + .tiles-section { padding-top: clamp(1rem, 3vw, 2rem); }
 .tiles-heading { text-align: center; font-size: clamp(2rem, 1.4vw + 1.6rem, 2.8rem); margin: 0 0 1.5rem; }
-/* Features: one wide, widescreen-shaped tile per row, above the two-column grid. */
-.tiles--features { grid-template-columns: 1fr !important; gap: 14px; }
-.tiles .tile--feature a { aspect-ratio: 2 / 1; }
-.tile--feature .tile-title { font-size: clamp(2rem, 2vw + 1.4rem, 3.2rem); }
-@media (max-width: 699px) { .tiles .tile--feature a { aspect-ratio: 16 / 9; } }
+/* Features: the three feature films side by side, poster-shaped, above the two-column grid. */
+.tiles--features { gap: 14px 9px; }
+@media (min-width: 760px) { .tiles.tiles--features { grid-template-columns: repeat(3, 1fr); } }
+.tiles .tile--feature a { aspect-ratio: 16 / 9; }
+@media (min-width: 760px) { .tiles .tile--feature a { aspect-ratio: 3 / 4; } }
+.tile--feature .tile-title { font-size: clamp(1.6rem, 1vw + 1.2rem, 2.2rem); }
 .tiles { display: grid; grid-template-columns: 1fr; gap: 14px 9px; max-width: var(--tiles); margin: 0 auto; }
 @media (min-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } }
 .tile a { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; text-decoration: none; color: var(--olive); background: #2b2d24; }
@@ -364,13 +365,26 @@ strong { font-weight: 600; }
 }
 
 /* ---------- Film grain ----------
-   site.js draws a set of fine, one-device-pixel noise frames and swaps them at film speed (a still frame
-   when reduced motion is on). Without JS, the static PNG below stands in. Overlay blending
-   makes the grain show most in the mid-tones, as it does on film. Tune strength with opacity. */
+   site.js paints fine, one-device-pixel noise on a fixed canvas on every screen refresh
+   (a still frame when reduced motion is on). Without JS, the static PNG below stands in.
+   Hard-light blending keeps the grain equally visible on photos and on the cream background.
+   Tune strength with opacity.
+
+   Layering: the grain sits above the cream background and every photo, but below the text.
+   Photos and the page background stay at the normal level; the blocks that hold text are
+   lifted above the grain, so letters stay clean. (That is also why .splash and .banner must
+   not create their own stacking context.) */
 .grain, body::after {
-  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
-  background-repeat: repeat; background-size: 128px 128px;
-  mix-blend-mode: overlay; opacity: .24;
+  position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  width: 100%; height: 100%;
+  mix-blend-mode: hard-light; opacity: .15;
 }
-body::after { content: ""; background-image: url("/assets/img/site/grain.png"); }
+body::after {
+  content: ""; background: url("/assets/img/site/grain.png") repeat; background-size: 128px 128px;
+}
 .js body::after { display: none; }  /* JS draws the live grain instead */
+:where(.splash-text, .banner-text, .tiles-heading, .video-heading, .project-info, .project-side,
+       .pager, .about-bio, .about-meta, .contact-intro, .contact-form, .notfound .wrap, .site-footer) {
+  position: relative; z-index: 10;
+}
+.tile-overlay { z-index: 10; }

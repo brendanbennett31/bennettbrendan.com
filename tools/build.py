@@ -36,7 +36,7 @@ CONTENT = os.path.join(ROOT, "content", "projects.json")
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Alice"
          "&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap")
-ASSET_VERSION = "8"  # bump to bust browser caches after editing CSS/JS
+ASSET_VERSION = "9"  # bump to bust browser caches after editing CSS/JS
 
 e = html.escape
 
@@ -293,7 +293,7 @@ def flush():
 # Components
 # --------------------------------------------------------------------------
 TILE_SIZES = "(min-width: 1180px) 560px, (min-width: 700px) 48vw, 92vw"
-FEATURE_SIZES = "(min-width: 1180px) 1130px, 92vw"
+FEATURE_SIZES = "(min-width: 760px) 700px, 92vw"  # 3:4 crop of a wide still needs ~2x its column width
 
 
 def tile(href, image, title, heading="h2", cls="tile", sizes=None):
@@ -305,7 +305,8 @@ def tile(href, image, title, heading="h2", cls="tile", sizes=None):
         '    %s\n'
         '    <span class="tile-overlay"><%s class="tile-title">%s</%s></span>\n'
         '  </a>\n'
-        '</li>\n' % (cls, href, img(image, sizes or TILE_SIZES), heading, e(title), heading))
+        '</li>\n' % (cls, href, img(image, sizes or TILE_SIZES, extra=position(image)),
+                        heading, e(title), heading))
 
 
 def text_link(link):

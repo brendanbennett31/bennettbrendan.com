@@ -39,13 +39,13 @@ Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/as
 - `slug` becomes the URL: `/producing/<slug>/`.
 - `title` is shown on the grid (over the image when you hover, or as a caption on phones) and in the previous/next links. The optional `page_title` is shown on the project page if it should be different.
 - `status` is the line shown on the project page (e.g. `"In Post Production."`). `tag` is kept for reference only; grid tiles no longer show it.
-- `feature` marks a feature film: it gets a wide tile in the **Features** section at the top of the Producing page, using this image (`{"src": ..., "alt": ...}`; make it with `--kind hero`). Projects without `feature` go in **Shorts & More** below.
+- `feature` marks a feature film: it gets a poster-shaped tile in the **Features** row (three across) at the top of the Producing page. Add `"position"` (e.g. `"36% 50%"`) to choose which part of the still shows, using this image (`{"src": ..., "alt": ...}`; make it with `--kind hero`). Projects without `feature` go in **Shorts & More** below.
 - `credits` is a list of `["Role", "Names"]` pairs. `notes` holds extra lines (company, location, etc.).
 - `videos`: `{"label": "Trailer", "provider": "youtube" | "vimeo", "id": "...", "start": 49, "poster": "/assets/img/..."}`.
 - `laurels`: shown as-is on the cream background, so black or colour artwork on a transparent background both work. Add `"small": true` for a logo that should sit smaller (like the AGBO logo).
 - `links`: `{"label": "Press", "url": "https://..."}`. A link whose label starts with "Watch" becomes the outlined button; the rest are plain underlined links.
 - The home page is a full-screen splash only (photo, name, Producing / Writing buttons), like the original site. Change its photo with `home.hero`.
-- Film grain covers the whole site. `assets/js/site.js` draws 12 fine noise frames (one speck per screen pixel, like the old Squarespace film-grain effect) in the browser and swaps them at 24 fps, so the grain changes every frame instead of sliding around. With reduced motion it shows one still frame. Without JavaScript, `assets/img/site/grain.png` stands in. Change the strength with the `opacity` on `.grain` at the end of `site.css`.
+- Film grain covers the whole site: photos and the cream background, but never text. `assets/js/site.js` makes 16 fine noise frames (one speck per screen pixel) and repaints a random one on a fixed canvas every screen refresh, up to 60 fps, so the grain never slides. With reduced motion it shows one still frame. Without JavaScript, `assets/img/site/grain.png` stands in. To change the strength, edit the `opacity` on `.grain` near the end of `site.css`. Text blocks are lifted above the grain by the `:where(...)` rule just below it. If you add a new kind of text block, add its class there.
 - Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `writing_banner`, `about.banner`, `contact_banner`) use this.
 - `site.tagline` is the line under the name on the home page ("Producer - Writer").
 
