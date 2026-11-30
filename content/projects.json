@@ -35,13 +35,14 @@
       "hero": {"src": "/assets/img/the-rooster-prince/hero.jpg", "alt": "Still from The Rooster Prince: Shia LaBeouf and Jackson White looking out from an open boxcar at golden hour"},
       "credits": [
         ["Writer / Director", "Josh Penn Soskin"],
+        ["Producer", "Lije Sarki, Evan Silverberg, Cameron Fuller, Alexandra Tynion"],
         ["Co-Producer", "Brendan Bennett"],
         ["Starring", "Shia LaBeouf, Jackson White, Melissa Leo"]
       ],
-      "notes": [],
+      "notes": ["1993, Entertainment 360, Buckwild"],
       "logline": "A road trip dramedy about two brothers, based on writer-director Josh Penn Soskin's experience of losing his brother to bipolar disorder.",
       "links": [
-        {"label": "Press", "url": "https://variety.com/2026/film/news/shia-labeouf-angry-set-behavior-rooster-prince-1236812006/"}
+        {"label": "Variety", "url": "https://variety.com/2026/film/news/shia-labeouf-angry-set-behavior-rooster-prince-1236812006/"}
       ]
     },
     {
