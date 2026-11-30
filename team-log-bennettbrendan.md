@@ -26,6 +26,14 @@
 - Tested: build up to date, 0 broken links, no overflow at 320–1440, redirects OK, Lighthouse mobile 100s.
 - Still NOT merged or live. Brendan wants to keep iterating before merging and cancelling Squarespace.
 
+## Session 3 (2026-11-30)
+- Home page now shows all producing work and all writing (replaces "Now" and "Selected work"), per Brendan.
+- Years: AWS keynote 2021, a reason to 2023, Nothing But Empty Road 2022.
+- Added The Rooster Prince (2026):
+  - Brendan is Co-Producer; writer/director Josh Penn Soskin; starring Shia LaBeouf, Jackson White, Melissa Leo.
+  - Info and still come from Variety (July 2026); Brendan confirmed the still is OK to use.
+- Preview link published for review. Still not merged or live.
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.

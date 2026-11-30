@@ -43,7 +43,7 @@ Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/as
 - `videos`: `{"label": "Trailer", "provider": "youtube" | "vimeo", "id": "...", "start": 49, "poster": "/assets/img/..."}`.
 - `laurels`: shown as-is on the cream background, so black or colour artwork on a transparent background both work. Add `"small": true` for a logo that should sit smaller (like the AGBO logo).
 - `links`: `{"label": "Press", "url": "https://..."}`. A link whose label starts with "Watch" becomes the outlined button; the rest are plain underlined links.
-- `featured` in the `"home"` section lists which projects show up under "Selected work" on the home page.
+- The home page shows every producing project and every writing piece, in the same order as `content/projects.json`.
 - Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `writing_banner`, `about.banner`, `contact_banner`) use this.
 - `site.tagline` is the line under the name on the home page ("Producer - Writer").
 

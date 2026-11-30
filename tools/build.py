@@ -387,23 +387,13 @@ def press_item(p, with_extra=True):
 # --------------------------------------------------------------------------
 def build_home(c):
     site, home = c["site"], c["home"]
-    by_slug = {p["slug"]: p for p in c["projects"]}
-    now_cards = []
-    for n in home["now"]:
-        p = by_slug[n["slug"]]
-        now_cards.append(
-            '<li class="feature">\n'
-            '  <a href="/producing/%s/">\n'
-            '    <span class="feature-media">%s</span>\n'
-            '    <h3>%s (%s)</h3>\n'
-            '  </a>\n'
-            '  <p>%s</p>\n'
-            '</li>\n' % (p["slug"], img(p["thumb"], "(min-width: 900px) 560px, 92vw"),
-                         e(p["title"]), e(p["year"]), e(n["blurb"])))
-    featured = "".join(
-        tile("/producing/%s/" % s, by_slug[s]["thumb"], by_slug[s]["title"],
-             by_slug[s].get("tag", ""), heading="h3")
-        for s in home["featured"])
+    # The home page shows all the work, like the original site's portfolio.
+    producing = "".join(
+        tile("/producing/%s/" % p["slug"], p["thumb"], p["title"], p.get("tag", ""), heading="h3")
+        for p in c["projects"])
+    writing = "".join(
+        tile("/writing/%s/" % w["slug"], w["image"], w["title"], heading="h3")
+        for w in c["writing"])
     press = "".join(press_item(p, with_extra=False) for p in c["press"])
     body = (
         '<section class="splash">\n'
@@ -415,18 +405,16 @@ def build_home(c):
         '<a class="btn btn--cream" href="/writing/">Writing</a></p>\n'
         '  </div>\n'
         '</section>\n'
-        '<section class="section" aria-labelledby="now-h">\n'
+        '<section class="section" aria-labelledby="producing-h">\n'
         '  <div class="wrap">\n'
-        '    <h2 id="now-h" class="section-title">Now</h2>\n'
-        '    <p class="section-lead">%s</p>\n'
-        '    <ul class="features">%s</ul>\n'
+        '    <h2 id="producing-h" class="section-title"><a href="/producing/">Producing</a></h2>\n'
+        '    <ul class="tiles">%s</ul>\n'
         '  </div>\n'
         '</section>\n'
-        '<section class="section" aria-labelledby="sel-h">\n'
+        '<section class="section" aria-labelledby="writing-h">\n'
         '  <div class="wrap">\n'
-        '    <h2 id="sel-h" class="section-title">Selected work</h2>\n'
+        '    <h2 id="writing-h" class="section-title"><a href="/writing/">Writing</a></h2>\n'
         '    <ul class="tiles">%s</ul>\n'
-        '    <p class="section-more"><a href="/producing/">All producing work</a></p>\n'
         '  </div>\n'
         '</section>\n'
         '<section class="section" aria-labelledby="press-h">\n'
@@ -445,7 +433,7 @@ def build_home(c):
         '</section>\n'
         % (img(home["hero"], eager=True, extra=position(home["hero"])),
            e(site.get("tagline") or site["roles"]),
-           e(home["now_heading"]), "".join(now_cards), featured, press,
+           producing, writing, press,
            e(site["email"]), e(site["email"])))
     write("/", page(site, "/", "Brendan Bennett — Producer · Writer", site["description"],
                     body, active="/", body_class="home", show_header=False))
@@ -775,12 +763,6 @@ def validate(c):
                 check_image(p, "image", where)
 
     slugs = {p.get("slug") for p in c["projects"]}
-    for s in c["home"].get("featured", []):
-        if s not in slugs:
-            err('home "featured"', 'no project with slug "%s"' % s)
-    for n in c["home"].get("now", []):
-        if n.get("slug") not in slugs:
-            err('home "now"', 'no project with slug "%s"' % n.get("slug"))
     check_image(c["home"], "hero", "home")
     check_image(c, "producing_banner", "producing_banner")
     check_image(c, "writing_banner", "writing_banner")

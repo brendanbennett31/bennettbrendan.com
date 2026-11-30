@@ -17,13 +17,7 @@
   },
 
   "home": {
-    "hero": {"src": "/assets/img/dog-years/hero.jpg", "alt": "Still from Dog Years: two figures in silhouette on a grassy ridge beneath a sunset sky"},
-    "now_heading": "Two independent features, both currently in post-production.",
-    "now": [
-      {"slug": "dog-years", "blurb": "Starring Leah Lewis and Xolo Maridueña, in collaboration with Full Spectrum Features and Buffalo 8."},
-      {"slug": "nadhi", "blurb": "Shot on location in Hyderabad, India, starring Nandita Das and Nassar."}
-    ],
-    "featured": ["kodama", "milkteeth", "ripple-effect", "open-casket", "aws", "houserules"]
+    "hero": {"src": "/assets/img/dog-years/hero.jpg", "alt": "Still from Dog Years: two figures in silhouette on a grassy ridge beneath a sunset sky"}
   },
 
   "producing_banner": {"src": "/assets/img/site/producing-banner.jpg", "alt": "A snowy mountain range at dusk", "position": "50% 80%"},
@@ -31,6 +25,25 @@
   "writing_banner": {"src": "/assets/img/site/writing-banner.jpg", "alt": "A small group of people standing on a snowy ridge at sunset"},
 
   "projects": [
+    {
+      "slug": "the-rooster-prince",
+      "title": "The Rooster Prince",
+      "year": "2026",
+      "tag": "In Post",
+      "status": "In Post Production.",
+      "thumb": {"src": "/assets/img/the-rooster-prince/thumb.jpg", "alt": "Still from The Rooster Prince: Shia LaBeouf and Jackson White looking out from an open boxcar at golden hour"},
+      "hero": {"src": "/assets/img/the-rooster-prince/hero.jpg", "alt": "Still from The Rooster Prince: Shia LaBeouf and Jackson White looking out from an open boxcar at golden hour"},
+      "credits": [
+        ["Writer / Director", "Josh Penn Soskin"],
+        ["Co-Producer", "Brendan Bennett"],
+        ["Starring", "Shia LaBeouf, Jackson White, Melissa Leo"]
+      ],
+      "notes": [],
+      "logline": "A road trip dramedy about two brothers, based on writer-director Josh Penn Soskin's experience of losing his brother to bipolar disorder.",
+      "links": [
+        {"label": "Press", "url": "https://variety.com/2026/film/news/shia-labeouf-angry-set-behavior-rooster-prince-1236812006/"}
+      ]
+    },
     {
       "slug": "dog-years",
       "title": "Dog Years",
@@ -159,7 +172,7 @@
       "slug": "aws",
       "title": "AWS: Virtual Production",
       "page_title": "AWS at SIGGRAPH 2021 Keynote: Virtual Production ft. Epic Games and Amazon Studios",
-      "year": "2022",
+      "year": "2021",
       "thumb": {"src": "/assets/img/aws/thumb.jpg", "alt": "Still from the AWS SIGGRAPH 2021 keynote: three people talking in a park"},
       "hero": {"src": "/assets/img/aws/hero.jpg", "alt": "Behind the scenes of the AWS SIGGRAPH 2021 keynote on a virtual production stage"},
       "credits": [
@@ -200,7 +213,7 @@
     {
       "slug": "a-reason-to",
       "title": "a reason to",
-      "year": "2026",
+      "year": "2023",
       "thumb": {"src": "/assets/img/a-reason-to/thumb.jpg", "alt": "Still from a reason to: two young women running through a blur of trees"},
       "hero": {"src": "/assets/img/a-reason-to/hero.jpg", "alt": "Still from a reason to: a young woman driving a car at dusk"},
       "credits": [
