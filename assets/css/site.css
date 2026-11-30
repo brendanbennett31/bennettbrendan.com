@@ -180,26 +180,6 @@ strong { font-weight: 600; }
   }
 }
 
-/* ---------- Home sections below the splash ---------- */
-.section { padding: clamp(3.5rem, 8vw, 6rem) 0 0; }
-.section:last-child { padding-bottom: clamp(1rem, 3vw, 2rem); }
-.section-title { text-align: center; font-size: clamp(2.1rem, 1.6vw + 1.6rem, 2.8rem); margin-bottom: 0.6em; }
-.section-lead { text-align: center; max-width: 36ch; margin: -0.3em auto 2.5rem; font-size: 1.1rem; }
-.section-more { text-align: center; margin: 2rem 0 0; }
-.section-more a, .press-list a, .cta a:not(.btn) { color: var(--ink); }
-
-.features { display: grid; gap: 3rem 2rem; max-width: var(--tiles); margin: 0 auto; }
-@media (min-width: 760px) { .features { grid-template-columns: 1fr 1fr; } }
-.feature a { display: block; text-decoration: none; }
-.feature-media { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #2b2d24; }
-.feature-media img { width: 100%; height: 100%; object-fit: cover; }
-.feature h3 { font-size: clamp(1.7rem, 1vw + 1.4rem, 2.2rem); margin: 1rem 0 0.35rem; }
-.feature a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-
-.press-list { display: grid; gap: 1rem; text-align: center; }
-.cta { text-align: center; }
-.cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1.75rem 0; }
-
 /* ---------- Page banner: photo, overlaid header, centred title ---------- */
 .banner {
   position: relative; isolation: isolate; height: clamp(360px, 64vh, 680px);
@@ -226,8 +206,15 @@ strong { font-weight: 600; }
 }
 .banner h1 { font-size: clamp(2.5rem, 2.4vw + 1.6rem, 3.9rem); margin: 0; }
 
-/* ---------- Image grid (Producing, Writing, home) ---------- */
+/* ---------- Image grid (Producing, Writing) ---------- */
 .tiles-section { padding: 46px 23px clamp(2rem, 5vw, 3rem); }
+.tiles-section + .tiles-section { padding-top: clamp(1rem, 3vw, 2rem); }
+.tiles-heading { text-align: center; font-size: clamp(2rem, 1.4vw + 1.6rem, 2.8rem); margin: 0 0 1.5rem; }
+/* Features: one wide, widescreen-shaped tile per row, above the two-column grid. */
+.tiles--features { grid-template-columns: 1fr !important; gap: 14px; }
+.tiles .tile--feature a { aspect-ratio: 2 / 1; }
+.tile--feature .tile-title { font-size: clamp(2rem, 2vw + 1.4rem, 3.2rem); }
+@media (max-width: 699px) { .tiles .tile--feature a { aspect-ratio: 16 / 9; } }
 .tiles { display: grid; grid-template-columns: 1fr; gap: 14px 9px; max-width: var(--tiles); margin: 0 auto; }
 @media (min-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } }
 .tile a { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; text-decoration: none; color: var(--olive); background: #2b2d24; }
@@ -239,7 +226,6 @@ strong { font-weight: 600; }
 }
 .tile a:hover .tile-overlay, .tile a:focus-visible .tile-overlay { opacity: 1; }
 .tile-title { font-size: clamp(1.6rem, 1vw + 1.3rem, 2.2rem); margin: 0; }
-.tile-tag { margin-top: .5rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 /* Touch screens (no hover) and phones: show the title as a caption along the bottom instead. */
 @media (hover: none), (max-width: 699px) {
   .tile-overlay {
@@ -248,7 +234,6 @@ strong { font-weight: 600; }
     background: linear-gradient(to top, rgba(18,20,12,.8) 0, rgba(18,20,12,.72) 62%, rgba(18,20,12,0) 100%);
   }
   .tile-title { font-size: 1.3rem; }
-  .tile-tag { margin-top: .1rem; font-size: .7rem; }
 }
 
 /* ---------- Project and writing pages ---------- */
@@ -376,4 +361,26 @@ strong { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .video-facade:hover .video-play svg, .video-facade:focus-visible .video-play svg { transform: none; }
+}
+
+/* ---------- Film grain ----------
+   A fixed layer of fine noise over the whole site, for a 35mm feel. It ignores clicks,
+   and only flickers when the visitor hasn't asked for reduced motion. */
+body::after {
+  content: ""; position: fixed; inset: -60px; z-index: 1000; pointer-events: none;
+  background: url("/assets/img/site/grain.png") repeat;
+  background-size: 180px 180px;
+  opacity: .16;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::after { animation: grain 1s steps(6) infinite; }
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  17%  { transform: translate(-23px, 14px); }
+  33%  { transform: translate(17px, -29px); }
+  50%  { transform: translate(-31px, -9px); }
+  67%  { transform: translate(28px, 22px); }
+  83%  { transform: translate(-8px, 33px); }
+  100% { transform: translate(0, 0); }
 }

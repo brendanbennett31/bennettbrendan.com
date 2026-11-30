@@ -36,7 +36,7 @@ CONTENT = os.path.join(ROOT, "content", "projects.json")
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Alice"
          "&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap")
-ASSET_VERSION = "5"  # bump to bust browser caches after editing CSS/JS
+ASSET_VERSION = "6"  # bump to bust browser caches after editing CSS/JS
 
 e = html.escape
 
@@ -220,7 +220,8 @@ def footer(site, active):
 
 
 def page(site, path, title, description, body, active="", og_image=None,
-         body_class="", scripts=(), noindex=False, canonical=True, show_header=True):
+         body_class="", scripts=(), noindex=False, canonical=True, show_header=True,
+         show_footer=True):
     url = site["url"] + path
     og = site["url"] + (og_image or site["og_image"])
     full_title = title if title.startswith("Brendan Bennett") else "%s | Brendan Bennett" % title
@@ -267,7 +268,8 @@ def page(site, path, title, description, body, active="", og_image=None,
     if show_header:
         chrome += header(site, active)
     return ("\n".join(head) + "\n<body%s>\n" % cls + chrome
-            + '<main id="main">\n' + body + '\n</main>\n' + footer(site, active)
+            + '<main id="main">\n' + body + '\n</main>\n'
+            + (footer(site, active) if show_footer else "")
             + "</body>\n</html>\n")
 
 
@@ -291,19 +293,19 @@ def flush():
 # Components
 # --------------------------------------------------------------------------
 TILE_SIZES = "(min-width: 1180px) 560px, (min-width: 700px) 48vw, 92vw"
+FEATURE_SIZES = "(min-width: 1180px) 1130px, 92vw"
 
 
-def tile(href, image, title, tag_text="", heading="h2"):
+def tile(href, image, title, heading="h2", cls="tile", sizes=None):
     """Image-only grid tile. The title shows as an overlay on hover/focus
     (and as a caption on touch screens); it is always the link's text."""
-    tag_html = '<span class="tile-tag">%s</span>' % e(tag_text) if tag_text else ""
     return (
-        '<li class="tile">\n'
+        '<li class="%s">\n'
         '  <a href="%s">\n'
         '    %s\n'
-        '    <span class="tile-overlay"><%s class="tile-title">%s</%s>%s</span>\n'
+        '    <span class="tile-overlay"><%s class="tile-title">%s</%s></span>\n'
         '  </a>\n'
-        '</li>\n' % (href, img(image, TILE_SIZES), heading, e(title), heading, tag_html))
+        '</li>\n' % (cls, href, img(image, sizes or TILE_SIZES), heading, e(title), heading))
 
 
 def text_link(link):
@@ -386,15 +388,9 @@ def press_item(p, with_extra=True):
 # Pages
 # --------------------------------------------------------------------------
 def build_home(c):
+    """A full-screen splash and nothing else, like the original site.
+    The header stays so About and Contact are one click away."""
     site, home = c["site"], c["home"]
-    # The home page shows all the work, like the original site's portfolio.
-    producing = "".join(
-        tile("/producing/%s/" % p["slug"], p["thumb"], p["title"], p.get("tag", ""), heading="h3")
-        for p in c["projects"])
-    writing = "".join(
-        tile("/writing/%s/" % w["slug"], w["image"], w["title"], heading="h3")
-        for w in c["writing"])
-    press = "".join(press_item(p, with_extra=False) for p in c["press"])
     body = (
         '<section class="splash">\n'
         '  <div class="splash-media">%s</div>\n'
@@ -405,38 +401,10 @@ def build_home(c):
         '<a class="btn btn--cream" href="/writing/">Writing</a></p>\n'
         '  </div>\n'
         '</section>\n'
-        '<section class="section" aria-labelledby="producing-h">\n'
-        '  <div class="wrap">\n'
-        '    <h2 id="producing-h" class="section-title"><a href="/producing/">Producing</a></h2>\n'
-        '    <ul class="tiles">%s</ul>\n'
-        '  </div>\n'
-        '</section>\n'
-        '<section class="section" aria-labelledby="writing-h">\n'
-        '  <div class="wrap">\n'
-        '    <h2 id="writing-h" class="section-title"><a href="/writing/">Writing</a></h2>\n'
-        '    <ul class="tiles">%s</ul>\n'
-        '  </div>\n'
-        '</section>\n'
-        '<section class="section" aria-labelledby="press-h">\n'
-        '  <div class="wrap">\n'
-        '    <h2 id="press-h" class="section-title">Press</h2>\n'
-        '    <ul class="press-list">%s</ul>\n'
-        '  </div>\n'
-        '</section>\n'
-        '<section class="section cta" aria-labelledby="cta-h">\n'
-        '  <div class="wrap">\n'
-        '    <h2 id="cta-h" class="section-title">Get in touch</h2>\n'
-        '    <p>For projects, scripts and collaborations.</p>\n'
-        '    <p class="cta-actions"><a class="btn btn--solid" href="/contact/">Contact Brendan</a></p>\n'
-        '    <p><a href="mailto:%s">%s</a></p>\n'
-        '  </div>\n'
-        '</section>\n'
         % (img(home["hero"], eager=True, extra=position(home["hero"])),
-           e(site.get("tagline") or site["roles"]),
-           producing, writing, press,
-           e(site["email"]), e(site["email"])))
+           e(site.get("tagline") or site["roles"])))
     write("/", page(site, "/", "Brendan Bennett — Producer · Writer", site["description"],
-                    body, active="/", body_class="home", show_header=False))
+                    body, active="/", body_class="home", show_footer=False))
 
 
 def project_side(logline, buttons, links, extras=""):
@@ -452,10 +420,23 @@ def project_side(logline, buttons, links, extras=""):
 
 def build_producing(c):
     site = c["site"]
-    tiles = "".join(tile("/producing/%s/" % p["slug"], p["thumb"], p["title"], p.get("tag", ""))
-                    for p in c["projects"])
-    body = (banner(c["producing_banner"], "Producing")
-            + '<section class="tiles-section"><ul class="tiles">%s</ul></section>\n' % tiles)
+    features = [p for p in c["projects"] if p.get("feature")]
+    others = [p for p in c["projects"] if not p.get("feature")]
+    feature_tiles = "".join(
+        tile("/producing/%s/" % p["slug"], p["feature"], p["title"], heading="h3",
+             cls="tile tile--feature", sizes=FEATURE_SIZES) for p in features)
+    other_tiles = "".join(tile("/producing/%s/" % p["slug"], p["thumb"], p["title"], heading="h3")
+                          for p in others)
+    sections = ""
+    if features:
+        sections += ('<section class="tiles-section" aria-labelledby="features-h">'
+                     '<h2 id="features-h" class="tiles-heading">Features</h2>'
+                     '<ul class="tiles tiles--features">%s</ul></section>\n' % feature_tiles)
+    sections += ('<section class="tiles-section" aria-labelledby="shorts-h">'
+                 '<h2 id="shorts-h" class="tiles-heading">%s</h2>'
+                 '<ul class="tiles">%s</ul></section>\n'
+                 % ("Shorts &amp; More" if features else "Projects", other_tiles))
+    body = banner(c["producing_banner"], "Producing") + sections
     write("/producing/", page(site, "/producing/", "Producing",
                               "Films, shorts and keynotes produced by Brendan Bennett, "
                               "including Dog Years, Nadhi, Kodama and Milk Teeth.",
@@ -741,6 +722,7 @@ def validate(c):
             if kind == "project":
                 check_image(p, "thumb", where)
                 check_image(p, "hero", where)
+                check_image(p, "feature", where, required=False)
                 for m, l in enumerate(p.get("laurels") or []):
                     check_image(l, None, "%s laurels[%d]" % (where, m))
                 if p.get("partners"):

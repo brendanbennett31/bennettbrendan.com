@@ -32,18 +32,20 @@ Copy an existing entry in `"projects"` and change it. The build checks everythin
 | | Projects (`"projects"`) | Writing (`"writing"`) |
 |---|---|---|
 | **Required** | `slug`, `title`, `year`, `thumb`, `hero` | `slug`, `title`, `year`, `image` |
-| **Optional** | `page_title`, `tag`, `status`, `credits`, `notes`, `logline`, `videos`, `laurels`, `partners`, `links` | `page_title`, `subtitle`, `length`, `credits`, `accolades`, `logline`, `availability`, `links` |
+| **Optional** | `page_title`, `feature`, `tag`, `status`, `credits`, `notes`, `logline`, `videos`, `laurels`, `partners`, `links` | `page_title`, `subtitle`, `length`, `credits`, `accolades`, `logline`, `availability`, `links` |
 
 Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/assets/img/...", "alt": "description"}`, and the file must exist. `year` can be a number or text. In a video, `provider` and `id` are required; `label` defaults to "Video" and `poster` defaults to the project's grid image. `start` (seconds) is optional.
 
 - `slug` becomes the URL: `/producing/<slug>/`.
 - `title` is shown on the grid (over the image when you hover, or as a caption on phones) and in the previous/next links. The optional `page_title` is shown on the project page if it should be different.
-- `tag` is a small line under the title on the grid (`"In Post"` or `"Coming Soon"`). `status` is the line shown on the project page.
+- `status` is the line shown on the project page (e.g. `"In Post Production."`). `tag` is kept for reference only; grid tiles no longer show it.
+- `feature` marks a feature film: it gets a wide tile in the **Features** section at the top of the Producing page, using this image (`{"src": ..., "alt": ...}`; make it with `--kind hero`). Projects without `feature` go in **Shorts & More** below.
 - `credits` is a list of `["Role", "Names"]` pairs. `notes` holds extra lines (company, location, etc.).
 - `videos`: `{"label": "Trailer", "provider": "youtube" | "vimeo", "id": "...", "start": 49, "poster": "/assets/img/..."}`.
 - `laurels`: shown as-is on the cream background, so black or colour artwork on a transparent background both work. Add `"small": true` for a logo that should sit smaller (like the AGBO logo).
 - `links`: `{"label": "Press", "url": "https://..."}`. A link whose label starts with "Watch" becomes the outlined button; the rest are plain underlined links.
-- The home page shows every producing project and every writing piece, in the same order as `content/projects.json`.
+- The home page is a full-screen splash only (photo, name, Producing / Writing buttons), like the original site. Change its photo with `home.hero`.
+- A fine film-grain layer covers the whole site (`assets/img/site/grain.png`, the `body::after` rule at the end of `site.css`). Adjust its `opacity` there to make it stronger or subtler.
 - Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `writing_banner`, `about.banner`, `contact_banner`) use this.
 - `site.tagline` is the line under the name on the home page ("Producer - Writer").
 

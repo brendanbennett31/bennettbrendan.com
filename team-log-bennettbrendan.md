@@ -43,6 +43,15 @@
 - Preview: https://claude.ai/artifact/Vm2RNttmudmcGRkt4vmhFi (private).
 - Still not merged or live.
 
+## Session 4 (2026-11-30)
+- Home is now the full-screen splash only (no sections, no footer). The header stays for About/Contact.
+- Film grain over the whole site: a fixed noise layer at opacity .16, which flickers unless reduced motion is on.
+- Grid tiles no longer show "In Post" / "Coming Soon".
+- Producing page:
+  - **Features** on top: The Rooster Prince, Dog Years and Nadhi, as wide 2:1 tiles.
+  - **Shorts & More** below in the 2-column grid.
+- Lighthouse mobile: home 100/100/100/100; producing 96/100/100/100.
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.
