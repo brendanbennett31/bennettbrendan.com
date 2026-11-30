@@ -364,13 +364,13 @@ strong { font-weight: 600; }
 }
 
 /* ---------- Film grain ----------
-   site.js draws a set of soft noise frames and swaps them at film speed (a still frame
+   site.js draws a set of fine, one-device-pixel noise frames and swaps them at film speed (a still frame
    when reduced motion is on). Without JS, the static PNG below stands in. Overlay blending
    makes the grain show most in the mid-tones, as it does on film. Tune strength with opacity. */
 .grain, body::after {
   position: fixed; inset: 0; z-index: 1000; pointer-events: none;
-  background-repeat: repeat; background-size: 256px 256px;
-  mix-blend-mode: overlay; opacity: .3;
+  background-repeat: repeat; background-size: 128px 128px;
+  mix-blend-mode: overlay; opacity: .24;
 }
 body::after { content: ""; background-image: url("/assets/img/site/grain.png"); }
 .js body::after { display: none; }  /* JS draws the live grain instead */

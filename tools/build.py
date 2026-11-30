@@ -36,7 +36,7 @@ CONTENT = os.path.join(ROOT, "content", "projects.json")
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Alice"
          "&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap")
-ASSET_VERSION = "7"  # bump to bust browser caches after editing CSS/JS
+ASSET_VERSION = "8"  # bump to bust browser caches after editing CSS/JS
 
 e = html.escape
 

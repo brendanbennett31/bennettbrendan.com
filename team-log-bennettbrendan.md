@@ -60,6 +60,12 @@
 - Lighthouse mobile: home and Kodama 100/100/100/100, TBT 0 ms.
 - Search description now: "Brendan Bennett is a producer and writer. Recent work includes the features Dog Years, Nadhi and The Rooster Prince."
 
+## Session 6 (2026-11-30)
+- Brendan asked for subtler grain that matches the live Squarespace home: fine and sharp.
+- The live site uses Squarespace's filmGrain effect (speed 100, intensity 56, shadow 15).
+- Grain is now unblurred single-device-pixel noise at opacity .24. Squarespace's measures about .3 on the same sky patch, so ours is about 25% lighter.
+- Lighthouse: home and Kodama 100s, TBT 0 ms.
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.
