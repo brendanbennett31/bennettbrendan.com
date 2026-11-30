@@ -52,6 +52,14 @@
   - **Shorts & More** below in the 2-column grid.
 - Lighthouse mobile: home 100/100/100/100; producing 96/100/100/100.
 
+## Session 5 (2026-11-30)
+- Brendan said the grain looked like a pattern sliding around. Rebuilt it:
+  - JS draws 12 independent soft two-octave noise frames during idle time.
+  - Frames swap at 24 fps with random offsets, using an overlay blend at opacity .3.
+  - Reduced motion shows a static frame; no-JS shows a static PNG.
+- Lighthouse mobile: home and Kodama 100/100/100/100, TBT 0 ms.
+- Search description now: "Brendan Bennett is a producer and writer. Recent work includes the features Dog Years, Nadhi and The Rooster Prince."
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.

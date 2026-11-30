@@ -45,7 +45,7 @@ Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/as
 - `laurels`: shown as-is on the cream background, so black or colour artwork on a transparent background both work. Add `"small": true` for a logo that should sit smaller (like the AGBO logo).
 - `links`: `{"label": "Press", "url": "https://..."}`. A link whose label starts with "Watch" becomes the outlined button; the rest are plain underlined links.
 - The home page is a full-screen splash only (photo, name, Producing / Writing buttons), like the original site. Change its photo with `home.hero`.
-- A fine film-grain layer covers the whole site (`assets/img/site/grain.png`, the `body::after` rule at the end of `site.css`). Adjust its `opacity` there to make it stronger or subtler.
+- Film grain covers the whole site. `assets/js/site.js` draws 12 soft noise frames in the browser and swaps them at 24 fps, so the grain changes every frame instead of sliding around. With reduced motion it shows one still frame. Without JavaScript, `assets/img/site/grain.png` stands in. Change the strength with the `opacity` on `.grain` at the end of `site.css`.
 - Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `writing_banner`, `about.banner`, `contact_banner`) use this.
 - `site.tagline` is the line under the name on the home page ("Producer - Writer").
 

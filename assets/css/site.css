@@ -364,23 +364,13 @@ strong { font-weight: 600; }
 }
 
 /* ---------- Film grain ----------
-   A fixed layer of fine noise over the whole site, for a 35mm feel. It ignores clicks,
-   and only flickers when the visitor hasn't asked for reduced motion. */
-body::after {
-  content: ""; position: fixed; inset: -60px; z-index: 1000; pointer-events: none;
-  background: url("/assets/img/site/grain.png") repeat;
-  background-size: 180px 180px;
-  opacity: .16;
+   site.js draws a set of soft noise frames and swaps them at film speed (a still frame
+   when reduced motion is on). Without JS, the static PNG below stands in. Overlay blending
+   makes the grain show most in the mid-tones, as it does on film. Tune strength with opacity. */
+.grain, body::after {
+  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+  background-repeat: repeat; background-size: 256px 256px;
+  mix-blend-mode: overlay; opacity: .3;
 }
-@media (prefers-reduced-motion: no-preference) {
-  body::after { animation: grain 1s steps(6) infinite; }
-}
-@keyframes grain {
-  0%   { transform: translate(0, 0); }
-  17%  { transform: translate(-23px, 14px); }
-  33%  { transform: translate(17px, -29px); }
-  50%  { transform: translate(-31px, -9px); }
-  67%  { transform: translate(28px, 22px); }
-  83%  { transform: translate(-8px, 33px); }
-  100% { transform: translate(0, 0); }
-}
+body::after { content: ""; background-image: url("/assets/img/site/grain.png"); }
+.js body::after { display: none; }  /* JS draws the live grain instead */
