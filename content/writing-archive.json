@@ -1,0 +1,56 @@
+{
+  "note": "Writing entries removed from the site in Dec 2026 (producer-only for now). To bring one back, copy it into \"writing\" in projects.json and add an \"image\".",
+  "writing": [
+    {
+      "slug": "wbjz",
+      "title": "We Bought a (Jurassic) Zoo",
+      "year": "2023",
+      "length": "37pgs",
+      "credits": [
+        [
+          "Writer",
+          "Brendan Bennett"
+        ]
+      ],
+      "accolades": [
+        "Second Rounder, Austin Film Festival 2023",
+        "Quarterfinalist, Outstanding Screenplays TV Pilot Competition 2023"
+      ],
+      "logline": "A mockumentary following the workers of a local, herbivore-only dinosaur zoo as they struggle to maintain the interest of the public and prevent the family-owned park from falling into bankruptcy.",
+      "availability": "Available Upon Request"
+    },
+    {
+      "slug": "betweentwohalves",
+      "title": "Between Two Halves",
+      "year": "2023",
+      "length": "60pgs",
+      "credits": [
+        [
+          "Writer",
+          "Brendan Bennett"
+        ]
+      ],
+      "logline": "When Edvard, an eager, up-and-coming football referee, misses a crucial call during his first Premier League match, his life, reputation, and family are in sudden peril. Faced with dangerously enraged fans and gamblers who will stop at nothing to recover their losses, Edvard must decide how far he’s willing to bend the rules to keep his family safe and more importantly, continue refereeing.",
+      "availability": "Available Upon Request."
+    },
+    {
+      "slug": "tlou",
+      "title": "Blog Post - TLOU",
+      "page_title": "AN EXERCISE IN DEEP-LEVEL LEARNING AS APPLIED TO SCREENWRITING",
+      "subtitle": "Or: The Last Of Us - Season One Predictions",
+      "year": "2023",
+      "credits": [
+        [
+          "Writer",
+          "Brendan Bennett"
+        ]
+      ],
+      "links": [
+        {
+          "label": "Link to Read",
+          "url": "https://brendanbennett.substack.com/p/an-exercise-in-test-taking-as-applied"
+        }
+      ]
+    }
+  ]
+}

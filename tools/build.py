@@ -36,7 +36,7 @@ CONTENT = os.path.join(ROOT, "content", "projects.json")
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Alice"
          "&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap")
-ASSET_VERSION = "10"  # bump to bust browser caches after editing CSS/JS
+ASSET_VERSION = "11"  # bump to bust browser caches after editing CSS/JS
 
 e = html.escape
 
@@ -163,8 +163,8 @@ ICONS = {
     "next": '<svg viewBox="0 0 14 32" aria-hidden="true" focusable="false" class="i-chev"><path d="M2 2l10 14L2 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 }
 
-NAV = [("Home", "/"), ("Producing", "/producing/"), ("Writing", "/writing/"),
-       ("About", "/about/"), ("Contact", "/contact/")]
+# Writing is added to the nav (and the home buttons) only when content has writing entries.
+NAV = [("Home", "/"), ("Producing", "/producing/"), ("About", "/about/")]
 
 
 def socials(site, cls="socials"):
@@ -399,12 +399,14 @@ def build_home(c):
         '    <h1>Brendan Bennett</h1>\n'
         '    <p class="splash-role">%s</p>\n'
         '    <p class="splash-actions"><a class="btn btn--cream" href="/producing/">Producing</a>'
-        '<a class="btn btn--cream" href="/writing/">Writing</a></p>\n'
+        '%s</p>\n'
         '  </div>\n'
         '</section>\n'
         % (img(home["hero"], eager=True, extra=position(home["hero"])),
-           e(site.get("tagline") or site["roles"])))
-    write("/", page(site, "/", "Brendan Bennett — Producer · Writer", site["description"],
+           e(site.get("tagline") or site["roles"]),
+           '<a class="btn btn--cream" href="/writing/">Writing</a>' if c["writing"]
+           else '<a class="btn btn--cream" href="/about/">About</a>'))
+    write("/", page(site, "/", "Brendan Bennett — %s" % site["roles"], site["description"],
                     body, active="/", body_class="home", show_footer=False))
 
 
@@ -495,6 +497,8 @@ def build_producing(c):
 def build_writing(c):
     site = c["site"]
     items = c["writing"]
+    if not items:
+        return
     tiles = "".join(tile("/writing/%s/" % w["slug"], w["image"], w["title"]) for w in items)
     body = (banner(c["writing_banner"], "Writing")
             + '<section class="tiles-section"><ul class="tiles">%s</ul></section>\n' % tiles)
@@ -539,43 +543,9 @@ def build_writing(c):
                    body, active="/writing/", og_image=w["image"]["src"]))
 
 
-def build_about(c):
-    site, about = c["site"], c["about"]
-    bio = "".join("<p>%s</p>" % para for para in about["bio_html"])  # trusted HTML
-    press = "".join(press_item(p) for p in c["press"])
-    body = (
-        banner(about["banner"], "About")
-        + '<section class="about-section"><div class="wrap">\n'
-          '  <div class="about">\n'
-          '    <div class="about-bio">%s</div>\n'
-          '    <div class="about-photo">%s</div>\n'
-          '  </div>\n'
-          '  <div class="about-meta">\n'
-          '    <div class="about-contact"><h2 class="label">Contact</h2>'
-          '<p><a href="mailto:%s">%s</a></p><p><a href="/contact/">Send a message</a></p></div>\n'
-          '    <div class="about-press"><h2 class="label">Press</h2><ul class="press-links">%s</ul></div>\n'
-          '  </div>\n'
-          '</div></section>\n'
-        % (bio, img(about["headshot"], "(min-width: 900px) 400px, 80vw"),
-           e(site["email"]), e(site["email"]), press))
-    write("/about/", page(site, "/about/", "About",
-                          "Brendan Bennett is a producer and writer originally from Bainbridge "
-                          "Island, Washington, and a graduate of the USC School of Cinematic Arts.",
-                          body, active="/about/", og_image=about["headshot"]["src"]))
-
-
-def build_contact(c):
-    site = c["site"]
-    body = (
-        banner(c.get("contact_banner") or c["about"]["banner"], "Contact")
-        + '<section class="contact-section"><div class="wrap contact">\n'
-        '  <div class="contact-intro">\n'
-        '    <h2>Get in touch</h2>\n'
-        '    <p>For projects, scripts and collaborations, send a message or email directly.</p>\n'
-        '    <p><a class="contact-email" href="mailto:%s">%s</a></p>\n'
-        '    %s\n'
-        '  </div>\n'
-        '  <form class="contact-form" id="contact-form" action="mailto:%s" method="post" enctype="text/plain">\n'
+def contact_form(site):
+    return (
+        '<form class="contact-form" id="contact-form" action="mailto:%s" method="post" enctype="text/plain">\n'
         '    <div class="field"><label for="cf-name">Name <span aria-hidden="true">*</span></label>'
         '<input id="cf-name" name="name" type="text" autocomplete="name" required></div>\n'
         '    <div class="field"><label for="cf-email">Email <span aria-hidden="true">*</span></label>'
@@ -589,12 +559,43 @@ def build_contact(c):
         '    <p class="form-note">* Required</p>\n'
         '    <button class="btn btn--solid" type="submit">Send message</button>\n'
         '    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>\n'
-        '  </form>\n'
-        '</div></section>\n'
-        % (e(site["email"]), e(site["email"]), socials(site, "socials socials--olive"), e(site["email"])))
-    write("/contact/", page(site, "/contact/", "Contact",
-                            "Contact Brendan Bennett, producer and writer.",
-                            body, active="/contact/", scripts=["/assets/js/contact.js"]))
+        '  </form>\n' % e(site["email"]))
+
+
+def build_about(c):
+    """About and Contact on one page: bio and headshot, press, then the contact form (#contact)."""
+    site, about = c["site"], c["about"]
+    bio = "".join("<p>%s</p>" % para for para in about["bio_html"])  # trusted HTML
+    press = "".join(press_item(p) for p in c["press"])
+    body = (
+        banner(about["banner"], "About")
+        + '<section class="about-section"><div class="wrap">\n'
+          '  <div class="about">\n'
+          '    <div class="about-bio">%s</div>\n'
+          '    <div class="about-photo">%s</div>\n'
+          '  </div>\n'
+          '  <div class="about-meta">\n'
+          '    <div class="about-press"><h2 class="label">Press</h2><ul class="press-links">%s</ul></div>\n'
+          '  </div>\n'
+          '</div></section>\n'
+          '<section class="contact-section" id="contact" aria-labelledby="contact-h"><div class="wrap contact">\n'
+          '  <div class="contact-intro">\n'
+          '    <h2 id="contact-h">Contact</h2>\n'
+          '    <p>For projects and collaborations, send a message or email directly.</p>\n'
+          '    <p><a class="contact-email" href="mailto:%s">%s</a></p>\n'
+          '    %s\n'
+          '  </div>\n'
+          '  %s'
+          '</div></section>\n'
+        % (bio, img(about["headshot"], "(min-width: 900px) 400px, 80vw"), press,
+           e(site["email"]), e(site["email"]), socials(site, "socials socials--olive"),
+           contact_form(site)))
+    write("/about/", page(site, "/about/", "About",
+                          "Brendan Bennett is a producer originally from Bainbridge Island, "
+                          "Washington, and a graduate of the USC School of Cinematic Arts. "
+                          "Get in touch about projects and collaborations.",
+                          body, active="/about/", og_image=about["headshot"]["src"],
+                          scripts=["/assets/js/contact.js"]))
 
 
 def build_404(c):
@@ -615,6 +616,7 @@ def build_redirects(c):
     site = c["site"]
     for old, new in c["legacy_redirects"].items():
         target = site["url"] + new
+        canonical = site["url"] + new.split("#")[0]  # a canonical URL never carries a #fragment
         doc = (
             '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<title>Redirecting…</title>\n'
@@ -624,13 +626,13 @@ def build_redirects(c):
             '<style>body{background:#f4f3e8;color:#4c5938;font:16px/1.5 system-ui,sans-serif;'
             'padding:3rem 1rem;text-align:center}a{color:#25261c}</style>\n'
             '</head>\n<body>\n<p>This page has moved to <a href="%s">%s</a>.</p>\n'
-            '</body>\n</html>\n' % (e(target), e(new), e(new), e(target)))
+            '</body>\n</html>\n' % (e(canonical), e(new), e(new), e(target)))
         write("/%s/" % old, doc)
 
 
 def build_sitemap(c):
     site = c["site"]
-    paths = ["/", "/producing/", "/writing/", "/about/", "/contact/"]
+    paths = ["/", "/producing/"] + (["/writing/"] if c["writing"] else []) + ["/about/"]
     paths += ["/producing/%s/" % p["slug"] for p in c["projects"]]
     paths += ["/writing/%s/" % w["slug"] for w in c["writing"]]
     today = date.today().isoformat()
@@ -748,8 +750,7 @@ def validate(c):
     slugs = {p.get("slug") for p in c["projects"]}
     check_image(c["home"], "hero", "home")
     check_image(c, "producing_banner", "producing_banner")
-    check_image(c, "writing_banner", "writing_banner")
-    check_image(c, "contact_banner", "contact_banner", required=False)
+    check_image(c, "writing_banner", "writing_banner", required=bool(c.get("writing")))
     check_image(c["about"], "headshot", "about")
     check_image(c["about"], "banner", "about")
     return errors
@@ -773,9 +774,10 @@ def main():
         sys.exit("Nothing was written. Please fix content/projects.json:\n  - " + "\n  - ".join(errors))
     build_home(c)
     build_producing(c)
+    if c["writing"]:
+        NAV.insert(2, ("Writing", "/writing/"))
     build_writing(c)
     build_about(c)
-    build_contact(c)
     build_404(c)
     build_redirects(c)
     build_sitemap(c)

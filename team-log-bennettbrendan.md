@@ -75,6 +75,16 @@
 - Features are three across in poster (3:4) tiles; Dog Years is positioned 36% 50%. They stack on phones.
 - Lighthouse: home 100s, producing 98/100/100/100, TBT 0 ms.
 
+## Session 8 (2026-12-02)
+- Grain flickered at 60 fps on cream, so it now repaints every other refresh (steady 33 ms).
+- Decision (Brendan): present as **producer only** for now; writing returns once there are more credits.
+  - The Writing page, nav item and AI-looking writing images are removed.
+  - Script text is archived in `content/writing-archive.json`.
+  - Tagline "Producer". Bio says "producer" (two words changed).
+  - `/writing/*` and `/writing-/*` redirect to /about/.
+- About and Contact are merged: bio, headshot and press, then the contact form at `/about/#contact`. `/contact/` redirects there.
+- Nav: Home, Producing, About. Splash buttons: Producing, About.
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.

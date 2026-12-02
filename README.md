@@ -11,8 +11,8 @@ assets/css/site.css     the one stylesheet (cream/olive colours and Alice/Work S
 assets/js/site.js       mobile menu + click-to-play videos
 assets/js/contact.js    contact form (Formspree ID goes here)
 assets/img/<slug>/      images for each project
-index.html, producing/, writing/, about/, contact/, 404.html   generated pages
-writing-/, landing/, editing/   redirects from the old Squarespace URLs (don't delete)
+index.html, producing/, about/, 404.html   generated pages (About includes the contact form)
+writing-/, writing/, contact/, landing/, editing/   redirect pages (don't delete)
 CNAME, .nojekyll, robots.txt, sitemap.xml
 ```
 
@@ -29,6 +29,14 @@ Don't edit the generated HTML by hand, because the next build will overwrite it.
 
 Copy an existing entry in `"projects"` and change it. The build checks everything before writing any file. If something's wrong it names the project and field, and leaves the site untouched.
 
+**Writing is switched off for now.** The site presents Brendan as a producer. `"writing"` in `projects.json` is an empty list, so there's no Writing page, nav link or home button. The old script entries (text only) are kept in `content/writing-archive.json`. To switch writing back on:
+1. Copy entries into `"writing"`, each with an `"image"`.
+2. Add a `"writing_banner"`.
+3. Remove the `writing…` lines from `legacy_redirects`.
+4. Rebuild.
+
+The nav, home buttons and sitemap pick it up automatically. About and Contact are one page; the contact form is at `/about/#contact`.
+
 | | Projects (`"projects"`) | Writing (`"writing"`) |
 |---|---|---|
 | **Required** | `slug`, `title`, `year`, `thumb`, `hero` | `slug`, `title`, `year`, `image` |
@@ -44,9 +52,9 @@ Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/as
 - `videos`: `{"label": "Trailer", "provider": "youtube" | "vimeo", "id": "...", "start": 49, "poster": "/assets/img/..."}`.
 - `laurels`: shown as-is on the cream background, so black or colour artwork on a transparent background both work. Add `"small": true` for a logo that should sit smaller (like the AGBO logo).
 - `links`: `{"label": "Press", "url": "https://..."}`. A link whose label starts with "Watch" becomes the outlined button; the rest are plain underlined links.
-- The home page is a full-screen splash only (photo, name, Producing / Writing buttons), like the original site. Change its photo with `home.hero`.
+- The home page is a full-screen splash only (photo, name, Producing / About buttons), like the original site. Change its photo with `home.hero`.
 - Film grain covers the whole site: photos and the cream background, but never text. `assets/js/site.js` makes 16 fine noise frames (one speck per screen pixel) and repaints a random one on a fixed canvas every other screen refresh (30 fps on a 60 Hz screen), so the grain never slides. With reduced motion it shows one still frame. Without JavaScript, `assets/img/site/grain.png` stands in. To change the strength, edit the `opacity` on `.grain` near the end of `site.css`. Text blocks are lifted above the grain by the `:where(...)` rule just below it. If you add a new kind of text block, add its class there.
-- Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `writing_banner`, `about.banner`, `contact_banner`) use this.
+- Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `about.banner`, and `writing_banner` if writing is switched back on) use this.
 - `site.tagline` is the line under the name on the home page ("Producer - Writer").
 
 Then add the images. This needs Pillow (`pip install pillow`):
@@ -99,4 +107,4 @@ The bare `bennettbrendan.com` redirects to `www.bennettbrendan.com` automaticall
 
 ## Old URLs
 
-The Squarespace URLs `/writing-/…`, `/landing` and `/editing/…` are small redirect pages that send visitors to the new location. Each one points search engines at the new URL with `rel=canonical`. Their list is in `legacy_redirects` in `projects.json`.
+The Squarespace URLs `/writing-/…`, `/landing` and `/editing/…`, plus `/writing/…` and `/contact/` from earlier versions of this site, are small redirect pages that send visitors to the new location. Each one points search engines at the new URL with `rel=canonical`. Their list is in `legacy_redirects` in `projects.json`.
