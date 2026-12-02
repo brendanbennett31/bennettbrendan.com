@@ -57,7 +57,7 @@
   /* ---- Film grain ----
      Real grain is different in every frame, so instead of moving one noise image around
      (which the eye reads as a sliding pattern), we draw a handful of independent noise
-     frames once and paint a random one, at a random offset, on every screen refresh.
+     frames once and paint a random one, at a random offset, every other screen refresh.
      Each speck is one device pixel (fine and sharp, like the original site's grain), and
      the layer uses a hard-light blend (see site.css) so it reads on photos and on cream alike.
      With reduced motion we show one still frame; without JS, CSS shows a static PNG. */
@@ -81,7 +81,7 @@
       return c;
     }
 
-    // One canvas, redrawn on every screen refresh (capped at 60 fps) with a random frame at a
+    // One canvas, redrawn every other screen refresh (30 fps on a 60 Hz screen) with a random frame at a
     // random offset. Steady timing and no image swapping keep the motion smooth.
     var canvas = document.createElement("canvas");
     canvas.className = "grain";
@@ -105,7 +105,9 @@
       ctx.fillRect(-ox, -oy, canvas.width, canvas.height);
     }
     function tick(now) {
-      if (now - last >= 15) { last = now; draw(); }
+      // 30 ms: every 2nd refresh at 60 Hz, every 4th at 120 Hz. An even cadence avoids judder,
+      // and half the refresh rate keeps the grain lively without flickering on the cream.
+      if (now - last >= 30) { last = now; draw(); }
       requestAnimationFrame(tick);
     }
 

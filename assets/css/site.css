@@ -365,7 +365,7 @@ strong { font-weight: 600; }
 }
 
 /* ---------- Film grain ----------
-   site.js paints fine, one-device-pixel noise on a fixed canvas on every screen refresh
+   site.js paints fine, one-device-pixel noise on a fixed canvas every other screen refresh
    (a still frame when reduced motion is on). Without JS, the static PNG below stands in.
    Hard-light blending keeps the grain equally visible on photos and on the cream background.
    Tune strength with opacity.
