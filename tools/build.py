@@ -36,7 +36,7 @@ CONTENT = os.path.join(ROOT, "content", "projects.json")
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Alice"
          "&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap")
-ASSET_VERSION = "12"  # bump to bust browser caches after editing CSS/JS
+ASSET_VERSION = "13"  # bump to bust browser caches after editing CSS/JS
 
 e = html.escape
 
@@ -390,24 +390,27 @@ def press_item(p, with_extra=True):
 # Pages
 # --------------------------------------------------------------------------
 def build_home(c):
-    """A full-screen splash and nothing else, like the original site.
-    The header stays so About and Contact are one click away."""
+    """A full-screen splash and nothing else: logo, name, role, the two links, then social icons.
+    No header or nav here; the centred links do that job."""
     site, home = c["site"], c["home"]
     body = (
         '<section class="splash">\n'
         '  <div class="splash-media">%s</div>\n'
         '  <div class="splash-text">\n'
+        '    <span class="splash-mark" aria-hidden="true"></span>\n'
         '    <h1>Brendan Bennett</h1>\n'
         '    <p class="splash-role">%s</p>\n'
         '    <nav class="splash-links" aria-label="Explore"><a href="/producing/">Work</a>%s</nav>\n'
+        '    %s\n'
         '  </div>\n'
         '</section>\n'
         % (img(home["hero"], eager=True, extra=position(home["hero"])),
            e(site.get("tagline") or site["roles"]),
            ('<a href="/writing/">Writing</a>' if c["writing"] else "")
-           + '<a href="/about/">About</a>'))
+           + '<a href="/about/">About</a>',
+           socials(site, "socials splash-socials")))
     write("/", page(site, "/", "Brendan Bennett — %s" % site["roles"], site["description"],
-                    body, active="/", body_class="home", show_footer=False))
+                    body, active="/", body_class="home", show_header=False, show_footer=False))
 
 
 def project_side(logline, buttons, links, extras=""):

@@ -149,13 +149,14 @@ strong { font-weight: 600; }
 
 @media (forced-colors: active) {
   .brand-mark { forced-color-adjust: none; background-color: LinkText; }
+  .splash-mark { forced-color-adjust: none; background-color: CanvasText; }
 }
 
 /* ---------- Home splash ---------- */
 .splash {
   position: relative; height: 100vh; height: 100svh; min-height: 440px;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  padding: 14vh 1.5rem 2rem; color: var(--cream);
+  padding: 2rem 1.5rem; color: var(--cream);
 }
 .splash-media, .banner-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #2b2d24; }
 .splash-media img, .banner-media img { width: 100%; height: 100%; object-fit: cover; }
@@ -168,6 +169,13 @@ strong { font-weight: 600; }
   font-size: clamp(2.6rem, 3vw + 1.5rem, 4rem); line-height: 1.05; text-transform: uppercase; margin: 0 0 0.2em;
 }
 .splash-role { font-size: clamp(1.15rem, 0.6vw + 1rem, 1.4rem); margin: 0 0 1.4rem; }
+.splash-mark {
+  display: block; width: clamp(72px, 6vw, 92px); aspect-ratio: 1; margin: 0 auto 1.4rem; background-color: var(--cream);
+  -webkit-mask: url("/assets/img/site/logo-240.png") center / contain no-repeat;
+  mask: url("/assets/img/site/logo-240.png") center / contain no-repeat;
+}
+.splash-socials { justify-content: center; margin-top: 1.4rem; color: var(--cream); }
+.splash-socials svg { width: 19px; height: 19px; }
 /* Title-card links: widely spaced small caps split by a hairline. A short rule under each word
    stretches to its full width on hover or keyboard focus. */
 .splash-links { display: flex; justify-content: center; align-items: center; margin: 0; }

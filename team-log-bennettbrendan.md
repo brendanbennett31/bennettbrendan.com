@@ -92,9 +92,18 @@
 - Contact: form, contact.js and Formspree removed. About now has Contact (email and socials) beside Press, with `#contact` on that block.
 - "Producing" is renamed **Work** in the nav, page title and splash; the URL stays /producing/.
 - The splash pill buttons are replaced with title-card links: WORK | ABOUT in spaced small caps, with a hairline that stretches on hover.
-- Bio, pending Brendan's approval:
-  - swap the SXSW Grand Jury nomination for the AGBO acquisition;
-  - trim the "keynote presentations, and tech demos" sentence but keep the studio names.
+- Bio changes: Brendan approved them, and they were applied in session 10.
+
+## Session 10 (2026-12-02)
+- Bio approved and applied:
+  - "premiered at SXSW in 2023 and was acquired by the Russo brothers' AGBO"
+  - "He has also produced short-form work with Amazon Studios, …"
+- Brendan confirmed the flicker is gone.
+- The landing has no header or nav. It now shows the logo, then name and "Producer", then the links, then the social icons below.
+- The splash uses its own crop of the Dog Years still (assets/img/site/splash.jpg):
+  - Cropped from the 2238px original, 7% punch-in, centred on the pair (who sat at 52%).
+  - Now 50% on every screen shape. The Dog Years project page keeps the original crop.
+- Button mock-ups sent: A framed boxes, B Alice serif words, C viewfinder corners. Waiting on Brendan's pick; the title-card links stay until then.
 
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
