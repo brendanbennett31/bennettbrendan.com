@@ -59,7 +59,7 @@
      (which the eye reads as a sliding pattern), we draw a handful of independent noise
      frames once and paint a random one, at a random offset, every other screen refresh.
      Each speck is one device pixel (fine and sharp, like the original site's grain), and
-     the layer uses a hard-light blend (see site.css) so it reads on photos and on cream alike.
+     the layers are blended (see site.css) so the grain reads on photos and on cream alike.
      With reduced motion we show one still frame; without JS, CSS shows a static PNG. */
   (function () {
     var SIZE = 256, FRAMES = 16;
@@ -81,17 +81,27 @@
       return c;
     }
 
-    // One canvas, redrawn every other screen refresh (30 fps on a 60 Hz screen) with a random frame at a
-    // random offset. Steady timing and no image swapping keep the motion smooth.
-    var canvas = document.createElement("canvas");
-    canvas.className = "grain";
-    canvas.setAttribute("aria-hidden", "true");
-    var ctx = canvas.getContext("2d");
+    // Two canvases share the same noise, redrawn every other screen refresh (30 fps on a 60 Hz
+    // screen) with a random frame at a random offset. Steady timing and no image swapping keep
+    // the motion smooth.
+    //  - .grain sits over the photos with an overlay blend: gentle in shadows, so dark areas
+    //    don't sparkle.
+    //  - .grain--paper sits under the photos, so it only shows on the cream background, with a
+    //    stronger blend that stays visible on a light colour.
+    var layers = ["grain", "grain grain--paper"].map(function (cls) {
+      var cv = document.createElement("canvas");
+      cv.className = cls;
+      cv.setAttribute("aria-hidden", "true");
+      return cv;
+    });
+    var ctx = layers[0].getContext("2d");
     var patterns = [], count = still ? 1 : FRAMES, current = -1, last = 0;
 
     function size() {
-      canvas.width = Math.ceil(window.innerWidth * dpr);
-      canvas.height = Math.ceil(window.innerHeight * dpr);
+      layers.forEach(function (cv) {
+        cv.width = Math.ceil(window.innerWidth * dpr);
+        cv.height = Math.ceil(window.innerHeight * dpr);
+      });
       draw();
     }
     function draw() {
@@ -100,9 +110,12 @@
       if (patterns.length > 1 && next === current) next = (next + 1) % patterns.length;
       current = next;
       var ox = Math.floor(Math.random() * SIZE), oy = Math.floor(Math.random() * SIZE);
-      ctx.setTransform(1, 0, 0, 1, ox, oy);
-      ctx.fillStyle = patterns[current];
-      ctx.fillRect(-ox, -oy, canvas.width, canvas.height);
+      layers.forEach(function (cv) {
+        var c2 = cv.getContext("2d");
+        c2.setTransform(1, 0, 0, 1, ox, oy);
+        c2.fillStyle = patterns[current];
+        c2.fillRect(-ox, -oy, cv.width, cv.height);
+      });
     }
     function tick(now) {
       // 30 ms: every 2nd refresh at 60 Hz, every 4th at 120 Hz. An even cadence avoids judder,
@@ -116,7 +129,7 @@
     function addFrame() {
       patterns.push(ctx.createPattern(makeFrame(), "repeat"));
       if (patterns.length === 1) {
-        document.body.appendChild(canvas);
+        layers.forEach(function (cv) { document.body.appendChild(cv); });
         size();
         window.addEventListener("resize", size);
         if (!still) requestAnimationFrame(tick);

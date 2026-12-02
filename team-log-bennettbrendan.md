@@ -85,6 +85,17 @@
 - About and Contact are merged: bio, headshot and press, then the contact form at `/about/#contact`. `/contact/` redirects there.
 - Nav: Home, Producing, About. Splash buttons: Producing, About.
 
+## Session 9 (2026-12-02)
+- From Brendan's phone video, the flicker was hard-light grain sparkling in dark areas.
+  - Grain is now two layers: overlay .2 over the photos, and a "paper" layer with hard-light .15 under the photos, so it only shows on cream.
+  - Dark-area frame-to-frame change went from 8.0 to 1.3.
+- Contact: form, contact.js and Formspree removed. About now has Contact (email and socials) beside Press, with `#contact` on that block.
+- "Producing" is renamed **Work** in the nav, page title and splash; the URL stays /producing/.
+- The splash pill buttons are replaced with title-card links: WORK | ABOUT in spaced small caps, with a hairline that stretches on hover.
+- Bio, pending Brendan's approval:
+  - swap the SXSW Grand Jury nomination for the AGBO acquisition;
+  - trim the "keynote presentations, and tech demos" sentence but keep the studio names.
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.

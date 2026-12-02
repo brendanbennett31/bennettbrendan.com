@@ -36,7 +36,7 @@ CONTENT = os.path.join(ROOT, "content", "projects.json")
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Alice"
          "&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap")
-ASSET_VERSION = "11"  # bump to bust browser caches after editing CSS/JS
+ASSET_VERSION = "12"  # bump to bust browser caches after editing CSS/JS
 
 e = html.escape
 
@@ -164,7 +164,8 @@ ICONS = {
 }
 
 # Writing is added to the nav (and the home buttons) only when content has writing entries.
-NAV = [("Home", "/"), ("Producing", "/producing/"), ("About", "/about/")]
+# "Work" lives at /producing/ so old links (including the Squarespace project URLs) keep working.
+NAV = [("Home", "/"), ("Work", "/producing/"), ("About", "/about/")]
 
 
 def socials(site, cls="socials"):
@@ -398,14 +399,13 @@ def build_home(c):
         '  <div class="splash-text">\n'
         '    <h1>Brendan Bennett</h1>\n'
         '    <p class="splash-role">%s</p>\n'
-        '    <p class="splash-actions"><a class="btn btn--cream" href="/producing/">Producing</a>'
-        '%s</p>\n'
+        '    <nav class="splash-links" aria-label="Explore"><a href="/producing/">Work</a>%s</nav>\n'
         '  </div>\n'
         '</section>\n'
         % (img(home["hero"], eager=True, extra=position(home["hero"])),
            e(site.get("tagline") or site["roles"]),
-           '<a class="btn btn--cream" href="/writing/">Writing</a>' if c["writing"]
-           else '<a class="btn btn--cream" href="/about/">About</a>'))
+           ('<a href="/writing/">Writing</a>' if c["writing"] else "")
+           + '<a href="/about/">About</a>'))
     write("/", page(site, "/", "Brendan Bennett — %s" % site["roles"], site["description"],
                     body, active="/", body_class="home", show_footer=False))
 
@@ -439,8 +439,8 @@ def build_producing(c):
                  '<h2 id="shorts-h" class="tiles-heading">%s</h2>'
                  '<ul class="tiles">%s</ul></section>\n'
                  % ("Shorts &amp; More" if features else "Projects", other_tiles))
-    body = banner(c["producing_banner"], "Producing") + sections
-    write("/producing/", page(site, "/producing/", "Producing",
+    body = banner(c["producing_banner"], "Work") + sections
+    write("/producing/", page(site, "/producing/", "Work",
                               "Films, shorts and keynotes produced by Brendan Bennett, "
                               "including Dog Years, Nadhi, Kodama and Milk Teeth.",
                               body, active="/producing/"))
@@ -543,27 +543,9 @@ def build_writing(c):
                    body, active="/writing/", og_image=w["image"]["src"]))
 
 
-def contact_form(site):
-    return (
-        '<form class="contact-form" id="contact-form" action="mailto:%s" method="post" enctype="text/plain">\n'
-        '    <div class="field"><label for="cf-name">Name <span aria-hidden="true">*</span></label>'
-        '<input id="cf-name" name="name" type="text" autocomplete="name" required></div>\n'
-        '    <div class="field"><label for="cf-email">Email <span aria-hidden="true">*</span></label>'
-        '<input id="cf-email" name="email" type="email" autocomplete="email" required></div>\n'
-        '    <div class="field"><label for="cf-subject">Subject</label>'
-        '<input id="cf-subject" name="subject" type="text"></div>\n'
-        '    <div class="field"><label for="cf-message">Message <span aria-hidden="true">*</span></label>'
-        '<textarea id="cf-message" name="message" rows="7" required></textarea></div>\n'
-        '    <div class="hp" aria-hidden="true"><label for="cf-website">Leave this field empty</label>'
-        '<input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>\n'
-        '    <p class="form-note">* Required</p>\n'
-        '    <button class="btn btn--solid" type="submit">Send message</button>\n'
-        '    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>\n'
-        '  </form>\n' % e(site["email"]))
-
-
 def build_about(c):
-    """About and Contact on one page: bio and headshot, press, then the contact form (#contact)."""
+    """About and Contact on one page: bio and headshot, then Contact and Press side by side.
+    /contact/ redirects to the Contact block (#contact)."""
     site, about = c["site"], c["about"]
     bio = "".join("<p>%s</p>" % para for para in about["bio_html"])  # trusted HTML
     press = "".join(press_item(p) for p in c["press"])
@@ -575,27 +557,18 @@ def build_about(c):
           '    <div class="about-photo">%s</div>\n'
           '  </div>\n'
           '  <div class="about-meta">\n'
+          '    <div class="about-contact" id="contact"><h2 class="label">Contact</h2>'
+          '<p><a href="mailto:%s">%s</a></p>%s</div>\n'
           '    <div class="about-press"><h2 class="label">Press</h2><ul class="press-links">%s</ul></div>\n'
           '  </div>\n'
           '</div></section>\n'
-          '<section class="contact-section" id="contact" aria-labelledby="contact-h"><div class="wrap contact">\n'
-          '  <div class="contact-intro">\n'
-          '    <h2 id="contact-h">Contact</h2>\n'
-          '    <p>For projects and collaborations, send a message or email directly.</p>\n'
-          '    <p><a class="contact-email" href="mailto:%s">%s</a></p>\n'
-          '    %s\n'
-          '  </div>\n'
-          '  %s'
-          '</div></section>\n'
-        % (bio, img(about["headshot"], "(min-width: 900px) 400px, 80vw"), press,
-           e(site["email"]), e(site["email"]), socials(site, "socials socials--olive"),
-           contact_form(site)))
+        % (bio, img(about["headshot"], "(min-width: 900px) 400px, 80vw"),
+           e(site["email"]), e(site["email"]), socials(site, "socials socials--olive about-socials"),
+           press))
     write("/about/", page(site, "/about/", "About",
                           "Brendan Bennett is a producer originally from Bainbridge Island, "
-                          "Washington, and a graduate of the USC School of Cinematic Arts. "
-                          "Get in touch about projects and collaborations.",
-                          body, active="/about/", og_image=about["headshot"]["src"],
-                          scripts=["/assets/js/contact.js"]))
+                          "Washington, and a graduate of the USC School of Cinematic Arts.",
+                          body, active="/about/", og_image=about["headshot"]["src"]))
 
 
 def build_404(c):

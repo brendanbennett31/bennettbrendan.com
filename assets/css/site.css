@@ -8,7 +8,6 @@
   --olive: #4c5938;        /* text, headings, borders: 6.9:1 on cream */
   --ink: #25261c;          /* underlined text links (as on the original): 14:1 on cream */
   --olive-dark: #3a4429;   /* hover for solid olive buttons */
-  --error: #8a2a1d;        /* form errors: 7.5:1 on cream */
 
   --serif: "Alice", Georgia, "Times New Roman", serif;
   --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -69,8 +68,6 @@ strong { font-weight: 600; }
   transition: background-color .2s, color .2s, border-color .2s;
 }
 /* Cream, gently rounded: the home page buttons laid over the photo. */
-.btn--cream { background: var(--cream); color: var(--olive); border-color: var(--cream); border-radius: 8px; padding: 0.95rem 1.3rem; }
-.btn--cream:hover { background: #fff; border-color: #fff; }
 /* Outlined pill: project pages. */
 .btn--outline { background: transparent; color: var(--olive); }
 .btn--outline:hover { background: var(--olive); color: var(--cream); border-color: var(--olive); }
@@ -170,11 +167,26 @@ strong { font-weight: 600; }
 .splash h1 {
   font-size: clamp(2.6rem, 3vw + 1.5rem, 4rem); line-height: 1.05; text-transform: uppercase; margin: 0 0 0.2em;
 }
-.splash-role { font-size: clamp(1.15rem, 0.6vw + 1rem, 1.4rem); margin: 0 0 1.6rem; }
-.splash-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 4.6rem; margin: 0; }
+.splash-role { font-size: clamp(1.15rem, 0.6vw + 1rem, 1.4rem); margin: 0 0 1.4rem; }
+/* Title-card links: widely spaced small caps split by a hairline. A short rule under each word
+   stretches to its full width on hover or keyboard focus. */
+.splash-links { display: flex; justify-content: center; align-items: center; margin: 0; }
+.splash-links a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  padding: .6rem clamp(1.4rem, 3vw, 2.4rem);
+  color: var(--cream); text-decoration: none;
+  font-size: .8rem; letter-spacing: .38em; text-transform: uppercase;
+  margin-right: -.38em; /* letter-spacing adds space after the last letter; keep the word centred */
+}
+.splash-links a + a { border-left: 1px solid rgba(244, 243, 232, .55); }
+.splash-links a::after {
+  content: ""; position: absolute; left: 50%; bottom: .35rem; height: 1px; width: 1.4rem;
+  background: currentColor; transform: translateX(calc(-50% - .19em)); transition: width .35s ease;
+}
+.splash-links a:hover::after, .splash-links a:focus-visible::after { width: calc(100% - 2 * clamp(1.4rem, 3vw, 2.4rem) - .38em); }
+.splash-links a:focus-visible { outline: 1px solid var(--cream); outline-offset: 2px; }
 .splash :focus-visible { outline-color: var(--cream); }
 @media (max-width: 599px) {
-  .splash-actions { flex-direction: column; align-items: center; }
   .splash-media::after {
     background: radial-gradient(ellipse 90% 34% at 50% 52%, rgba(18,20,12,.5), rgba(18,20,12,0)), rgba(18,20,12,.14);
   }
@@ -308,35 +320,16 @@ strong { font-weight: 600; }
 @media (max-width: 899px) { .about-photo img { max-width: 320px; margin: 0 auto; } }
 .about-meta { margin-top: clamp(3.5rem, 9vw, 8rem); }
 .about-meta .label { margin: 0 0 1rem; }
-.about-contact { text-align: right; }
+.about-contact { scroll-margin-top: 2rem; }
+.about-contact p { margin: 0; }
+.about-socials { margin: 1rem 0 0 -11px; }
+@media (min-width: 900px) {
+  .about-contact { text-align: right; }
+  .about-socials { justify-content: flex-end; margin: 1rem -11px 0 0; }
+}
 .about-contact a, .press-links a { color: var(--ink); overflow-wrap: anywhere; }
 .press-links li { margin-bottom: 1rem; }
 
-/* ---------- Contact ---------- */
-.contact-section { padding: clamp(3rem, 7vw, 6rem) 0 1rem; }
-.contact { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr); max-width: calc(var(--tiles) + 2 * var(--gutter)); }
-@media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 6rem; } }
-.contact-intro h2 { font-size: clamp(2rem, 1.4vw + 1.5rem, 2.8rem); }
-.contact-email { color: var(--ink); overflow-wrap: anywhere; }
-.socials--olive { margin-left: -11px; margin-top: 1.5rem; }
-.contact-form { display: grid; gap: 1.25rem; align-content: start; }
-.field { display: grid; gap: .4rem; }
-.field label { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; }
-.field input, .field textarea {
-  width: 100%; padding: .8rem 1rem; background: #fbfaf2; color: var(--ink);
-  border: 1px solid var(--olive); border-radius: 4px; font-size: 1rem;
-}
-.field textarea { resize: vertical; min-height: 10rem; }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--olive); outline-offset: 1px; }
-.field [aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
-.field-error { color: var(--error); font-size: .9rem; margin: 0; }
-.form-note { font-size: .875rem; margin: 0; }
-.contact-form .btn { justify-self: start; }
-.contact-form .btn[disabled] { opacity: .6; cursor: progress; }
-.form-status { margin: 0; min-height: 1.5em; }
-.form-status:focus { outline: none; }
-.form-status.is-error { color: var(--error); }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- 404 ---------- */
 .notfound { padding: clamp(4rem, 12vw, 8rem) 0 2rem; text-align: center; }
@@ -367,24 +360,28 @@ strong { font-weight: 600; }
 /* ---------- Film grain ----------
    site.js paints fine, one-device-pixel noise on a fixed canvas every other screen refresh
    (a still frame when reduced motion is on). Without JS, the static PNG below stands in.
-   Hard-light blending keeps the grain equally visible on photos and on the cream background.
+   Two layers: one over the photos (overlay blend) and one under them that only shows on the
+   cream background (hard-light blend, which stays visible on a light colour).
    Tune strength with opacity.
 
    Layering: the grain sits above the cream background and every photo, but below the text.
    Photos and the page background stay at the normal level; the blocks that hold text are
    lifted above the grain, so letters stay clean. (That is also why .splash and .banner must
    not create their own stacking context.) */
-.grain, body::after {
+.grain, body::after, body::before {
   position: fixed; inset: 0; z-index: 5; pointer-events: none;
   width: 100%; height: 100%;
-  mix-blend-mode: hard-light; opacity: .15;
+  mix-blend-mode: overlay; opacity: .2;   /* over photos: overlay stays quiet in the shadows */
 }
-body::after {
+/* Under the photos, so it only shows on the cream background. Hard-light keeps it visible on
+   a light colour (overlay would all but vanish there). */
+.grain--paper, body::before { z-index: -2; mix-blend-mode: hard-light; opacity: .15; }
+body::after, body::before {
   content: ""; background: url("/assets/img/site/grain.png") repeat; background-size: 128px 128px;
 }
-.js body::after { display: none; }  /* JS draws the live grain instead */
+.js body::after, .js body::before { display: none; }  /* JS draws the live grain instead */
 :where(.splash-text, .banner-text, .tiles-heading, .video-heading, .project-info, .project-side,
-       .pager, .about-bio, .about-meta, .contact-intro, .contact-form, .notfound .wrap, .site-footer) {
+       .pager, .about-bio, .about-meta, .notfound .wrap, .site-footer) {
   position: relative; z-index: 10;
 }
 .tile-overlay { z-index: 10; }

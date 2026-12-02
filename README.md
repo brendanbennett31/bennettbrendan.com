@@ -9,9 +9,8 @@ content/projects.json   all the words, credits, links and image paths
 tools/build.py          regenerates every page from projects.json
 assets/css/site.css     the one stylesheet (cream/olive colours and Alice/Work Sans fonts are variables at the top)
 assets/js/site.js       mobile menu + click-to-play videos
-assets/js/contact.js    contact form (Formspree ID goes here)
 assets/img/<slug>/      images for each project
-index.html, producing/, about/, 404.html   generated pages (About includes the contact form)
+index.html, producing/ ("Work"), about/, 404.html   generated pages (About includes Contact)
 writing-/, writing/, contact/, landing/, editing/   redirect pages (don't delete)
 CNAME, .nojekyll, robots.txt, sitemap.xml
 ```
@@ -35,7 +34,7 @@ Copy an existing entry in `"projects"` and change it. The build checks everythin
 3. Remove the `writing…` lines from `legacy_redirects`.
 4. Rebuild.
 
-The nav, home buttons and sitemap pick it up automatically. About and Contact are one page; the contact form is at `/about/#contact`.
+The nav, home buttons and sitemap pick it up automatically. About and Contact are one page: Contact (email and social links) sits beside Press at `/about/#contact`. There's no contact form, so nothing needs setting up.
 
 | | Projects (`"projects"`) | Writing (`"writing"`) |
 |---|---|---|
@@ -52,8 +51,8 @@ Every image (`thumb`, `hero`, `image`, each laurel, `partners`) is `{"src": "/as
 - `videos`: `{"label": "Trailer", "provider": "youtube" | "vimeo", "id": "...", "start": 49, "poster": "/assets/img/..."}`.
 - `laurels`: shown as-is on the cream background, so black or colour artwork on a transparent background both work. Add `"small": true` for a logo that should sit smaller (like the AGBO logo).
 - `links`: `{"label": "Press", "url": "https://..."}`. A link whose label starts with "Watch" becomes the outlined button; the rest are plain underlined links.
-- The home page is a full-screen splash only (photo, name, Producing / About buttons), like the original site. Change its photo with `home.hero`.
-- Film grain covers the whole site: photos and the cream background, but never text. `assets/js/site.js` makes 16 fine noise frames (one speck per screen pixel) and repaints a random one on a fixed canvas every other screen refresh (30 fps on a 60 Hz screen), so the grain never slides. With reduced motion it shows one still frame. Without JavaScript, `assets/img/site/grain.png` stands in. To change the strength, edit the `opacity` on `.grain` near the end of `site.css`. Text blocks are lifted above the grain by the `:where(...)` rule just below it. If you add a new kind of text block, add its class there.
+- The home page is a full-screen splash only (photo, name, and WORK | ABOUT title-card links), like the original site. The nav says **Work** but the page stays at `/producing/` so old links keep working. Change its photo with `home.hero`.
+- Film grain covers the whole site: photos and the cream background, but never text. `assets/js/site.js` makes 16 fine noise frames (one speck per screen pixel) and paints a random one on two fixed canvases every other screen refresh (30 fps on a 60 Hz screen). `.grain` sits over the photos with an overlay blend, which stays quiet in dark areas. `.grain--paper` sits under the photos, so it only shows on the cream, with a hard-light blend. With reduced motion it shows one still frame. Without JavaScript, `assets/img/site/grain.png` stands in. To change the strength, edit the two `opacity` values near the end of `site.css`. Text blocks are lifted above the grain by the `:where(...)` rule there. If you add a new kind of text block, add its class to it.
 - Any image can take an optional `"position"` (e.g. `"50% 80%"`) to choose which part shows when it's cropped. The page banners (`producing_banner`, `about.banner`, and `writing_banner` if writing is switched back on) use this.
 - `site.tagline` is the line under the name on the home page ("Producer - Writer").
 
@@ -67,18 +66,6 @@ python3 tools/build.py
 ```
 
 `hero` makes 2000/1400/800px JPEGs, `thumb` makes 900/480px JPEGs and `png` makes a 1000px PNG that keeps its transparency. The pages pick the right size automatically.
-
-## Contact form (Formspree)
-
-Until a Formspree ID is set, the form opens the visitor's email app with the message already filled in, addressed to brendanbennett31@gmail.com.
-
-To have messages sent straight to your inbox instead:
-
-1. Sign up at https://formspree.io and create a form. Its endpoint looks like `https://formspree.io/f/abcdwxyz`.
-2. In `assets/js/contact.js`, set `var FORMSPREE_ID = "abcdwxyz";`.
-3. Commit and push. In Formspree's settings, add `www.bennettbrendan.com` as an allowed domain.
-
-The form has a hidden honeypot field (`_gotcha`) to catch spam bots.
 
 ## GitHub Pages and domain setup (one time)
 
