@@ -125,6 +125,10 @@
   - http and the bare domain both redirect to https://www.bennettbrendan.com.
   - Final live check: 18 pages OK, 7 old links redirect correctly, no broken images, no http:// references, 404 page OK, grain running.
 
+## Session 13 (2026-12-04)
+- Dog Years feature tile re-centred: object-position 36% to 25%. The pair's midpoint sits at 187px of a 370px tile.
+- Squarespace website plan: Brendan is cancelling it (keeping the domain).
+
 ## Current state
 - Live: https://www.bennettbrendan.com (HTTPS enforced).
 - Site structure:

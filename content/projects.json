@@ -50,7 +50,7 @@
       "year": "2026",
       "tag": "In Post",
       "status": "In Post Production.",
-      "feature": {"src": "/assets/img/dog-years/feature.jpg", "position": "36% 50%", "alt": "Still from Dog Years: a man and a woman holding hands as they walk along a stone wall under bare trees"},
+      "feature": {"src": "/assets/img/dog-years/feature.jpg", "position": "25% 50%", "alt": "Still from Dog Years: a man and a woman holding hands as they walk along a stone wall under bare trees"},
       "thumb": {"src": "/assets/img/dog-years/thumb.jpg", "alt": "Still from Dog Years: a man and a woman holding hands as they walk along a stone wall under bare trees"},
       "hero": {"src": "/assets/img/dog-years/hero.jpg", "alt": "Still from Dog Years: two figures in silhouette on a grassy ridge beneath a sunset sky"},
       "credits": [
