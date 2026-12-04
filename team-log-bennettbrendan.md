@@ -120,10 +120,13 @@
 - HTTPS is still pending:
   - GitHub shows InvalidCNAMEError, most likely resolvers caching the old Squarespace records (4-hour TTL).
   - Brendan removed and re-added the domain once. The certificate was at "1 of 3".
-  - Check-ins are scheduled for 2026-12-04 06:31 UTC.
+  - Check-ins ran at 7:30 PM and 10:30 PM Pacific. Brendan redid the Squarespace side with its GitHub preset; the records came out identical.
+- **2026-12-04 morning: the certificate was issued. Brendan ticked Enforce HTTPS. The site is live on https.**
+  - http and the bare domain both redirect to https://www.bennettbrendan.com.
+  - Final live check: 18 pages OK, 7 old links redirect correctly, no broken images, no http:// references, 404 page OK, grain running.
 
 ## Current state
-- Live: www.bennettbrendan.com (http). HTTPS is pending a GitHub certificate.
+- Live: https://www.bennettbrendan.com (HTTPS enforced).
 - Site structure:
   - splash only (logo, name, "Producer", Work · About, socials, centred Dog Years crop)
   - Work = /producing/: Features row (Rooster Prince, Dog Years, Nadhi), then Shorts & More
@@ -158,6 +161,6 @@
 - Optional later: move the domain from Squarespace to a cheaper registrar.
 
 ## Next
-1. Wait for the GitHub certificate, then tick Enforce HTTPS. If still failing 24h after the DNS change (about 2026-12-05 02:00 UTC), contact GitHub Support.
-2. Once https works: cancel the Squarespace **website plan only**, keeping the domain subscription.
-3. Final live check on desktop and phone.
+1. Brendan: cancel the Squarespace **website plan only**, keeping the domain subscription active (check billing).
+2. Optional: verify the domain in GitHub account settings; consider moving the domain to a cheaper registrar later.
+3. Future edits go on a branch and merge to `main` by pull request.
