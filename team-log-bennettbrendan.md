@@ -105,6 +105,10 @@
   - Now 50% on every screen shape. The Dog Years project page keeps the original crop.
 - Button mock-ups sent: A framed boxes, B Alice serif words, C viewfinder corners. Waiting on Brendan's pick; the title-card links stay until then.
 
+## Session 11 (2026-12-04)
+- Brendan picked button option B: "Work · About" in Alice.
+- Animation: each word always has a full-width underline at 50% opacity. On hover or focus it goes to 100% and lifts 3px; the line is never partial, per Brendan.
+
 ## Test results
 - Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
 - Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.

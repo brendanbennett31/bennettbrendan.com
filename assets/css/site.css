@@ -176,22 +176,23 @@ strong { font-weight: 600; }
 }
 .splash-socials { justify-content: center; margin-top: 1.4rem; color: var(--cream); }
 .splash-socials svg { width: 19px; height: 19px; }
-/* Title-card links: widely spaced small caps split by a hairline. A short rule under each word
-   stretches to its full width on hover or keyboard focus. */
+/* Splash links: "Work · About" in the same serif as the name. Each word always carries a
+   full-width underline; on hover or keyboard focus it brightens and lifts toward the word. */
 .splash-links { display: flex; justify-content: center; align-items: center; margin: 0; }
 .splash-links a {
-  position: relative; display: inline-flex; align-items: center; min-height: 44px;
-  padding: .6rem clamp(1.4rem, 3vw, 2.4rem);
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: .2rem 1.1rem;
   color: var(--cream); text-decoration: none;
-  font-size: .8rem; letter-spacing: .38em; text-transform: uppercase;
-  margin-right: -.38em; /* letter-spacing adds space after the last letter; keep the word centred */
+  font-family: var(--serif); font-size: clamp(1.4rem, .6vw + 1.2rem, 1.65rem); letter-spacing: -0.01em;
 }
-.splash-links a + a { border-left: 1px solid rgba(244, 243, 232, .55); }
 .splash-links a::after {
-  content: ""; position: absolute; left: 50%; bottom: .35rem; height: 1px; width: 1.4rem;
-  background: currentColor; transform: translateX(calc(-50% - .19em)); transition: width .35s ease;
+  content: ""; position: absolute; left: 1.1rem; right: 1.1rem; bottom: .3rem; height: 1px;
+  background: currentColor; opacity: .5; transition: opacity .35s ease, transform .35s ease;
 }
-.splash-links a:hover::after, .splash-links a:focus-visible::after { width: calc(100% - 2 * clamp(1.4rem, 3vw, 2.4rem) - .38em); }
+.splash-links a:hover::after, .splash-links a:focus-visible::after { opacity: 1; transform: translateY(-3px); }
+.splash-links a + a::before {   /* the dot between the words */
+  content: ""; position: absolute; left: -2.5px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px;
+  border-radius: 50%; background: currentColor; opacity: .7;
+}
 .splash-links a:focus-visible { outline: 1px solid var(--cream); outline-offset: 2px; }
 .splash :focus-visible { outline-color: var(--cream); }
 @media (max-width: 599px) {
