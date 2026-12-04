@@ -129,6 +129,10 @@
 - Dog Years feature tile re-centred: object-position 36% to 25%. The pair's midpoint sits at 187px of a 370px tile.
 - Squarespace website plan: Brendan is cancelling it (keeping the domain).
 
+## Session 14 (2026-12-04)
+- Removed status lines: "In Post Production." from The Rooster Prince, Dog Years and Nadhi, and "Coming Soon." from Nothing But Empty Road (it's released).
+- Open Casket still says "Coming Soon." (2025). Asked Brendan.
+
 ## Current state
 - Live: https://www.bennettbrendan.com (HTTPS enforced).
 - Site structure:
@@ -158,7 +162,7 @@
 - The bio was approved as live, including the AGBO acquisition line.
 
 ## Open items
-- Nothing But Empty Road still says "Coming Soon" despite the 2022 date. Brendan to confirm whether it's released.
+- Open Casket (2025) still says "Coming Soon." Brendan to confirm.
 - Cutioner.exe sits under Work with Brendan as Writer / Director. Kept as is.
 - Optional: swap in higher-res originals (Milk Teeth and Cutioner stills are small).
 - Optional: verify the domain in GitHub account settings (TXT record).
