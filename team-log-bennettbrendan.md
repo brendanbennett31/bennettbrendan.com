@@ -109,27 +109,55 @@
 - Brendan picked button option B: "Work · About" in Alice.
 - Animation: each word always has a full-width underline at 50% opacity. On hover or focus it goes to 100% and lifts 3px; the line is never partial, per Brendan.
 
+## Session 12 (2026-12-04): go-live
+- Brendan renamed the branch to `main`, turned on Pages (main / root), and set the custom domain to www.bennettbrendan.com.
+- DNS was changed at Squarespace Domains (nameservers ns-cloud-e*.googledomains.com). Verified via dns.google:
+  - A @: 185.199.108–111.153
+  - AAAA @: 2606:50c0:8000–8003::153
+  - CNAME www: brendanbennett31.github.io
+  - Kept: the Google verification CNAME `2avqxyknshrr` and the `_domainconnect` preset.
+- The site is live over http and served by GitHub; the apex redirects to www.
+- HTTPS is still pending:
+  - GitHub shows InvalidCNAMEError, most likely resolvers caching the old Squarespace records (4-hour TTL).
+  - Brendan removed and re-added the domain once. The certificate was at "1 of 3".
+  - Check-ins are scheduled for 2026-12-04 06:31 UTC.
+
+## Current state
+- Live: www.bennettbrendan.com (http). HTTPS is pending a GitHub certificate.
+- Site structure:
+  - splash only (logo, name, "Producer", Work · About, socials, centred Dog Years crop)
+  - Work = /producing/: Features row (Rooster Prince, Dog Years, Nadhi), then Shorts & More
+  - About: bio, headshot, Contact (email and socials), Press. No contact form.
+- Producer-only for now. Writing is archived in content/writing-archive.json.
+- Film grain is two canvases at 30 fps: overlay .2 over photos, hard-light .15 on cream. Text sits above the grain.
+- Future changes go on a branch and merge to `main` by pull request; `main` deploys the site.
+
 ## Test results
-- Tessa: 0 Blockers, 0 Majors. All 8 Minors fixed and re-tested.
-- Lighthouse mobile: 99–100 on Performance, Accessibility and SEO; 96 on Best Practices, only because the sandbox blocked the font certificate.
+- Latest pass: all pages load, no layout problems at 320–1440, 0 broken links, redirects OK.
+- Lighthouse mobile: home 100/100/100/100.
 
 ## Decisions made by Brendan
-- Content: scrape the live site.
-- Repo: new repo `brendanbennett31/bennettbrendan.com`.
-- Revamp: same structure, better design.
-- Features: contact form + trailer embeds.
-- Stack: plain HTML.
+- Content scraped from the live site. New repo brendanbennett31/bennettbrendan.com, plain HTML.
+- Look: the original's cream/olive palette with Alice + Work Sans; film grain; splash-only home.
+- Present as a producer only until there are more writing credits.
+- About and Contact are combined, with no form.
+- "Work" label; serif Work · About splash links with a full-width underline animation.
+- Years: AWS keynote 2021, a reason to 2023, Nothing But Empty Road 2022.
+- The Rooster Prince:
+  - Brendan is Co-Producer.
+  - Producers: Lije Sarki, Cameron Fuller, Graham Patrick Martin, Evan Silverberg.
+  - Companies: 1993, Entertainment 360, Buckwild, Tricky Knot.
+  - The press link is labelled "Variety".
+- The bio was approved as live, including the AGBO acquisition line.
 
-## Open content questions for Brendan
-- Nothing But Empty Road: listed as 2022 but marked "Coming Soon". Which is right?
-- a reason to: listed as 2026, but its laurels are dated 2023.
-- AWS keynote: SIGGRAPH 2021, but listed as (2022).
-- Cutioner.exe: sits under Producing, but Brendan is Writer/Director on it.
-- TLOU card: uses an HBO promo still (rights risk).
-- Swap in local originals from Documents/BBP-Website where the scraped image is low-res. Milk Teeth and Cutioner stills are small files.
+## Open items
+- Nothing But Empty Road still says "Coming Soon" despite the 2022 date. Brendan to confirm whether it's released.
+- Cutioner.exe sits under Work with Brendan as Writer / Director. Kept as is.
+- Optional: swap in higher-res originals (Milk Teeth and Cutioner stills are small).
+- Optional: verify the domain in GitHub account settings (TXT record).
+- Optional later: move the domain from Squarespace to a cheaper registrar.
 
 ## Next
-1. Enable GitHub Pages and set the custom domain.
-2. DNS cutover.
-3. Formspree ID.
-4. Only then cancel the Squarespace plan, and keep the domain registration.
+1. Wait for the GitHub certificate, then tick Enforce HTTPS. If still failing 24h after the DNS change (about 2026-12-05 02:00 UTC), contact GitHub Support.
+2. Once https works: cancel the Squarespace **website plan only**, keeping the domain subscription.
+3. Final live check on desktop and phone.

@@ -67,7 +67,7 @@ python3 tools/build.py
 
 `hero` makes 2000/1400/800px JPEGs, `thumb` makes 900/480px JPEGs and `png` makes a 1000px PNG that keeps its transparency. The pages pick the right size automatically.
 
-## GitHub Pages and domain setup (one time)
+## GitHub Pages and domain setup (one time, done December 2026)
 
 1. Push this repo to GitHub, e.g. `brendanbennett31/bennettbrendan.com`.
 2. Go to repo **Settings → Pages**. Set **Source** to "Deploy from a branch", then pick the `main` branch and the `/ (root)` folder.
