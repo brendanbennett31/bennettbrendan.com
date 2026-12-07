@@ -133,6 +133,9 @@
 - Removed status lines: "In Post Production." from The Rooster Prince, Dog Years and Nadhi, and "Coming Soon." from Nothing But Empty Road (it's released).
 - Open Casket is released, so its "Coming Soon." was removed too. No project shows a status line now.
 
+## Session 15 (2026-12-07)
+- Bio: removed "a road trip dramedy written and directed by Josh Penn Soskin" from the Rooster Prince sentence, per Brendan.
+
 ## Current state
 - Live: https://www.bennettbrendan.com (HTTPS enforced).
 - Site structure:
